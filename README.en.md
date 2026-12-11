@@ -8,54 +8,65 @@
 
 [▶ Live Gallery](https://shutter-motion.github.io/shutter/) · [Agent Skill Spec](./SKILL.md) · [Changelog](./CHANGELOG.md) · [MIT License](./LICENSE)
 
-</div>
+<br />
+
+<a href="https://shutter-motion.github.io/shutter/">
+  <img src="./assets/showcase.gif" alt="Shutter sequential showcase across 5 modules and 6 themes" width="100%" />
+</a>
+
+<sub>One scene at a time: 01 Space & Camera → 02 Transitions → 03 Data & Charts → 04 Semantics & Structure → 05 Typography & Titles → 6 Themes Live Switch</sub>
 
 <br />
 
-## Live Preview: 5 Modules · 36 Recipes · 6 Themes
+<b><a href="https://shutter-motion.github.io/shutter/">▶ Open the Live Gallery to switch all 6 themes interactively and copy prompts for all 36 recipes</a></b>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m01-space.gif" alt="01 Space & Camera" width="100%" /></a><br />
-      <b>01 Space & Camera · 6 recipes</b> (<code>1-01</code>–<code>1-06</code>)<br />
-      <sub>Z-Axis 3-Layer Depth Peel · CSS3D Carousel Turntable · Parallax Depth Window · Orb Rail Cruise · 3D Flip Card · Optical Focus Zoom</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m02-transitions.gif" alt="02 Transitions & Cuts" width="100%" /></a><br />
-      <b>02 Transitions & Cuts · 6 recipes</b> (<code>2-01</code>–<code>2-06</code>)<br />
-      <sub>18° Optical Blade Wipe · 6-Blade Mechanical Shutter · Light Shuttle Relay · Dynamic Pill Expand · Split-Mask Wipe · Pulse Ripple Cut</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m03-data.gif" alt="03 Data & Charts" width="100%" /></a><br />
-      <b>03 Data & Charts · 8 recipes</b> (<code>3-01</code>–<code>3-08</code>)<br />
-      <sub>96% Dual-Wave Liquid Fill · Mechanical Odometer Roll · Pulse Ring Gauge · Harmonic Spring Bars · Bezier Growth Curve · Radar Sweep · Needle Gauge · Comparison Bars</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m04-structure.gif" alt="04 Semantics & Structure" width="100%" /></a><br />
-      <b>04 Semantics & Structure · 8 recipes</b> (<code>4-01</code>–<code>4-08</code>)<br />
-      <sub>4-Node Causal Topology · 3×3 Beat Matrix · Bento Split Focus · Before/After Slider · 3-Step Chain · Hierarchy Pulse Tree · Orbit Ring · Spotlight Sweep</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m05-typography.gif" alt="05 Typography & Titles" width="100%" /></a><br />
-      <b>05 Typography & Titles · 8 recipes</b> (<code>5-01</code>–<code>5-08</code>)<br />
-      <sub>Z-Slam Hammer Title · Champagne 110° Gloss · Hollow Outline Scan · Frosted Caption Pill · Baseline Word Rise · Terminal Typewriter · Fluorescent Underline · 3D Badge Bounce</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m06-themes.gif" alt="6 Built-In Themes Live Switch" width="100%" /></a><br />
-      <b>6 Built-In Themes · Decoupled from Motion</b><br />
-      <sub><code>obsidian-champagne</code> · <code>cashmere-klein</code> · <code>neon-cyber</code> · <code>signal-orange</code> · <code>glacier-silver</code> · <code>emerald-jade</code></sub>
-    </td>
-  </tr>
-</table>
+</div>
 
-<p align="center">
-  <b><a href="https://shutter-motion.github.io/shutter/">▶ Open the Live Gallery to switch all 6 themes interactively and copy prompts for all 36 recipes</a></b>
-</p>
+## Browse by Module (5 Modules · 36 Recipes · 6 Themes)
+
+Click any module below to inspect its dedicated loop and recipe IDs:
+
+<details>
+<summary><b>01 Space & Camera · 6 recipes</b> (<code>1-01</code>–<code>1-06</code>)</summary>
+<br />
+<img src="./assets/m01-space.gif" alt="01 Space & Camera" width="760" /><br />
+<sub><code>1-01</code> Z-Axis 3-Layer Depth Peel · <code>1-02</code> CSS3D Carousel Turntable · <code>1-03</code> Parallax Depth Window · <code>1-04</code> Orb Rail Cruise · <code>1-05</code> 3D Flip Card · <code>1-06</code> Optical Focus Zoom</sub>
+</details>
+
+<details>
+<summary><b>02 Transitions & Cuts · 6 recipes</b> (<code>2-01</code>–<code>2-06</code>)</summary>
+<br />
+<img src="./assets/m02-transitions.gif" alt="02 Transitions & Cuts" width="760" /><br />
+<sub><code>2-01</code> 18° Optical Blade Wipe · <code>2-02</code> 6-Blade Mechanical Shutter · <code>2-03</code> Light Shuttle Relay · <code>2-04</code> Dynamic Pill Expand · <code>2-05</code> Split-Mask Wipe · <code>2-06</code> Pulse Ripple Cut</sub>
+</details>
+
+<details>
+<summary><b>03 Data & Charts · 8 recipes</b> (<code>3-01</code>–<code>3-08</code>)</summary>
+<br />
+<img src="./assets/m03-data.gif" alt="03 Data & Charts" width="760" /><br />
+<sub><code>3-01</code> 96% Dual-Wave Liquid Fill · <code>3-02</code> Mechanical Odometer Roll · <code>3-03</code> Pulse Ring Gauge · <code>3-04</code> Harmonic Spring Bars · <code>3-05</code> Bezier Growth Curve · <code>3-06</code> Radar Sweep · <code>3-07</code> Needle Gauge · <code>3-08</code> Comparison Bars</sub>
+</details>
+
+<details>
+<summary><b>04 Semantics & Structure · 8 recipes</b> (<code>4-01</code>–<code>4-08</code>)</summary>
+<br />
+<img src="./assets/m04-structure.gif" alt="04 Semantics & Structure" width="760" /><br />
+<sub><code>4-01</code> 4-Node Causal Topology · <code>4-02</code> 3×3 Beat Matrix · <code>4-03</code> Bento Split Focus · <code>4-04</code> Before/After Slider · <code>4-05</code> 3-Step Chain · <code>4-06</code> Hierarchy Pulse Tree · <code>4-07</code> Orbit Ring · <code>4-08</code> Spotlight Sweep</sub>
+</details>
+
+<details>
+<summary><b>05 Typography & Titles · 8 recipes</b> (<code>5-01</code>–<code>5-08</code>)</summary>
+<br />
+<img src="./assets/m05-typography.gif" alt="05 Typography & Titles" width="760" /><br />
+<sub><code>5-01</code> Z-Slam Hammer Title · <code>5-02</code> Champagne 110° Gloss · <code>5-03</code> Hollow Outline Scan · <code>5-04</code> Frosted Caption Pill · <code>5-05</code> Baseline Word Rise · <code>5-06</code> Terminal Typewriter · <code>5-07</code> Fluorescent Underline · <code>5-08</code> 3D Badge Bounce</sub>
+</details>
+
+<details>
+<summary><b>6 Built-In Themes · Decoupled from Motion</b></summary>
+<br />
+<img src="./assets/m06-themes.gif" alt="6 Built-In Themes Live Switch" width="760" /><br />
+<sub><code>obsidian-champagne</code> · <code>cashmere-klein</code> · <code>neon-cyber</code> · <code>signal-orange</code> · <code>glacier-silver</code> · <code>emerald-jade</code></sub>
+</details>
 
 ## What it does
 
@@ -139,12 +150,8 @@ shutter/
 ├── cli/
 │   └── render.mjs              # Built-in deterministic render pipeline invoked by the agent
 ├── assets/
-│   ├── m01-space.gif           # 01 Space & Camera preview
-│   ├── m02-transitions.gif     # 02 Transitions & Cuts preview
-│   ├── m03-data.gif            # 03 Data & Charts preview
-│   ├── m04-structure.gif       # 04 Semantics & Structure preview
-│   ├── m05-typography.gif      # 05 Typography & Titles preview
-│   └── m06-themes.gif          # 6 Built-In Themes live switch preview
+│   ├── showcase.gif            # Sequential single-scene hero reel
+│   └── m01–m06.gif             # Individual module & theme preview GIFs
 ├── .github/workflows/
 │   └── pages.yml               # GitHub Pages auto-deploy workflow
 ├── CHANGELOG.md                # Release notes
