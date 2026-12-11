@@ -10,9 +10,9 @@
 
 <br />
 
-<img src="./assets/preview.gif" alt="Shutter animated 6-shot preview: Physics Law, Space & Camera, Transitions, Data & Charts, Semantics & Structure, Typography & Titles" width="100%" />
+<img src="./assets/preview.gif" alt="Shutter animated 4-shot preview: Data & Charts, Space & Camera, Transitions, Typography & Titles" width="100%" />
 
-<sub>从左到右、从上到下：回撤蓄力与急刹 · 01 空间与运镜 · 02 转场与衔接 · 03 数字与图表 · 04 语义与结构 · 05 文字与标题</sub>
+<sub>从左到右、从上到下：03 数字与图表 · 01 空间与运镜 · 02 转场与衔接 · 05 文字与标题</sub>
 
 </div>
 
