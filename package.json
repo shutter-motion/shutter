@@ -14,6 +14,7 @@
     "bruce_avatar.png",
     "README.md",
     "README.en.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
