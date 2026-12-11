@@ -2125,7 +2125,7 @@
         name: '终端打字机与呼吸光标',
         desc: '等宽极客命令逐字符键入并配合高对比高亮光标闪烁，适合开源工具演示。',
         mount(container) {
-          const str = '$ npx shutter render';
+          const str = '$ npx shutter-motion render';
           container.innerHTML = `<div style="padding:12px 18px;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-rim-soft);font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:var(--accent-2);display:inline-flex;align-items:center;gap:4px;"><span class="txt"></span><span class="cur" style="display:inline-block;width:8px;height:18px;background:var(--accent);border-radius:2px;"></span></div>`;
           const txt = container.querySelector('.txt'), cur = container.querySelector('.cur');
           return (t) => {
