@@ -6,7 +6,7 @@
 
 [中文](./README.md) | **English**
 
-[Interactive Gallery (`index.html`)](https://shutter-motion.github.io/shutter/) · [Agent Skill Spec](./SKILL.md) · [Changelog](./CHANGELOG.md) · [MIT License](./LICENSE)
+[Live Gallery](https://shutter-motion.github.io/shutter/) · [Agent Skill Spec](./SKILL.md) · [Changelog](./CHANGELOG.md) · [MIT License](./LICENSE)
 
 <br />
 
@@ -66,7 +66,7 @@ Just describe the film. No commands to memorize.
 | `Use [2-02 6-Blade Mechanical Shutter] between scene 1 and scene 2.` | Swaps only the transition while keeping the surrounding duration and palette intact |
 | `Export the film in 4K60 MP4 and mux my voiceover master_mix.wav.` | The agent runs the built-in deterministic render pipeline for a `3840×2160` 60fps BT.709 MP4 |
 
-Using an AI without skills? Open [`index.html`](https://shutter-motion.github.io/shutter/) (or the hosted GitHub Pages gallery), pick any template, and click **Copy Prompt** to paste straight into chat.
+Using an AI without skills? Open the [Live Gallery](https://shutter-motion.github.io/shutter/), pick any template, and click **Copy Prompt** to paste straight into chat.
 
 ## Shot Library (5 Modules · 36 Recipes · 6 Themes)
 
@@ -110,7 +110,7 @@ shutter/
 ├── cli/
 │   └── render.mjs              # Built-in deterministic render pipeline invoked by the agent
 ├── assets/
-│   └── preview.gif             # README animated 6-shot preview
+│   └── preview.gif             # README animated 4-shot preview
 ├── .github/workflows/
 │   └── pages.yml               # GitHub Pages auto-deploy workflow
 ├── CHANGELOG.md                # Release notes
