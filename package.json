@@ -1,0 +1,38 @@
+{
+  "name": "shutter-motion",
+  "version": "1.0.0",
+  "description": "Pure-code CSS3D/SVG 60fps motion template library (36 templates, 6 themes), deterministic Headless Chrome CDP to FFmpeg CLI renderer, and Agent Skill.",
+  "type": "module",
+  "bin": {
+    "shutter": "./cli/render.mjs",
+    "shutter-motion": "./cli/render.mjs"
+  },
+  "files": [
+    "cli/",
+    "SKILL.md",
+    "index.html",
+    "bruce_avatar.png",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "render": "node ./cli/render.mjs"
+  },
+  "keywords": [
+    "motion-graphics",
+    "css3d",
+    "svg-animation",
+    "video-renderer",
+    "headless-chrome",
+    "ffmpeg",
+    "agent-skill",
+    "shutter"
+  ],
+  "author": "Bruce (@yort-feng)",
+  "license": "MIT",
+  "repository": "shutter-motion/shutter",
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
