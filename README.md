@@ -6,7 +6,7 @@
 
 **中文** | [English](./README.en.md)
 
-[交互式画廊（`index.html`）](./index.html) · [Agent Skill 规范](./SKILL.md) · [更新日志](./CHANGELOG.md) · [MIT License](./LICENSE)
+[交互式画廊（`index.html`）](https://shutter-motion.github.io/shutter/) · [Agent Skill 规范](./SKILL.md) · [更新日志](./CHANGELOG.md) · [MIT License](./LICENSE)
 
 <br />
 
@@ -66,7 +66,7 @@ ln -s "$(pwd)" ~/.codex/skills/shutter    # Codex
 | `把 [2-02 六叶机械快门光圈] 作为第 1 幕和第 2 幕之间的转场` | 只改转场镜头，保留前后时长和配色不变 |
 | `把成片导出成 4K60 MP4，并混入我的配音 master_mix.wav` | Agent 自动调用内置确定性渲染管线输出 `3840×2160` 60fps 成片 |
 
-不想装 Skill？直接打开 [`index.html`](./index.html)（或仓库开启 GitHub Pages 后的在线画廊），挑中任意模板后点「复制提示词」粘贴进任意 AI 对话即可。
+不想装 Skill？直接打开 [`index.html`](https://shutter-motion.github.io/shutter/)（或仓库开启 GitHub Pages 后的在线画廊），挑中任意模板后点「复制提示词」粘贴进任意 AI 对话即可。
 
 ## 36 套镜头库（5 大模块 × 6 套主题）
 
