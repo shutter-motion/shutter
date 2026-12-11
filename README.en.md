@@ -10,7 +10,7 @@
 
 <br />
 
-<img src="./assets/preview.jpg" alt="Shutter 6-shot preview: Physics Law, Space & Camera, Transitions, Data & Charts, Semantics & Structure, Typography & Titles" width="100%" />
+<img src="./assets/preview.gif" alt="Shutter animated 6-shot preview: Physics Law, Space & Camera, Transitions, Data & Charts, Semantics & Structure, Typography & Titles" width="100%" />
 
 <sub>Left to right, top to bottom: Anticipation & Overshoot · 01 Space & Camera · 02 Transitions · 03 Data & Charts · 04 Semantics & Structure · 05 Typography & Titles</sub>
 
