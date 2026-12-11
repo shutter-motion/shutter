@@ -2,7 +2,7 @@
 
 # Shutter
 
-**Pure-code CSS3D / SVG motion skill & deterministic 60fps / 4K renderer for Claude Code, Codex & AI coding agents**
+**Pure-code CSS3D / SVG motion skill for Claude Code, Codex & AI coding agents**
 
 [中文](./README.md) | **English**
 
@@ -20,7 +20,7 @@
 
 Tell Claude Code, Codex, or any agent that supports Agent Skills: *"Use Shutter to build a 15-second launch video for my repo."*
 
-The agent picks shots from **36 tuned pure-code CSS3D / SVG motion recipes**, applies your chosen palette, writes a standalone HTML scene wired to a deterministic virtual timeline, and renders every frame via Headless Chrome CDP directly into FFmpeg—handing you a sharp 1080p60 or native 4K60 BT.709 MP4.
+The agent picks shots from **36 tuned pure-code CSS3D / SVG motion recipes**, applies your chosen palette, writes a standalone HTML scene wired to a deterministic virtual timeline, and renders it straight to a sharp 1080p60 or native 4K60 BT.709 MP4.
 
 **It is not a video generator.** Every frame is drawn by code, so typography stays razor-sharp, numbers stay exact, and changing a headline or color theme never requires re-rolling a prompt, opening After Effects, or scaffolding a React bundler.
 
@@ -28,7 +28,7 @@ The agent picks shots from **36 tuned pure-code CSS3D / SVG motion recipes**, ap
 
 When making technical explainers and product demos with AI, the bottleneck is rarely writing code—it is **not knowing how to name the exact motion you want**. Left to improvise, AI defaults to flat linear slides and generic fades.
 
-What makes motion feel intentional is concrete choreography: anticipation and overshoot, 3D Z-axis depth peels, 6-blade shutter irises, and beat-synced spring bars. Shutter packages **36 pure-code recipes across 5 modules and 6 themes** into a live browser gallery, a single `SKILL.md`, and a zero-dependency 60fps/4K renderer.
+What makes motion feel intentional is concrete choreography: anticipation and overshoot, 3D Z-axis depth peels, 6-blade shutter irises, and beat-synced spring bars. Shutter packages **36 pure-code recipes across 5 modules and 6 themes** into a live browser gallery and an Agent Skill so anyone can direct motion in plain language.
 
 ## Install
 
@@ -55,22 +55,16 @@ ln -s "$(pwd)" ~/.claude/skills/shutter   # Claude Code
 ln -s "$(pwd)" ~/.codex/skills/shutter    # Codex
 ```
 
-**CLI renderer (optional — exports rendered MP4 or PNG stills from any Shutter HTML):**
-
-```bash
-npx shutter-motion render --html ./scene.html --out ./out.mp4 --fps 60 --duration 10
-```
-
 ## Use
 
 Just describe the film. No commands to memorize.
 
 | Say | What happens |
 | --- | --- |
-| `Use shutter to make a 15s open-source launch intro with the cashmere-klein theme.` | The agent selects matching shots across the 5 modules and writes a renderable `scene.html` |
+| `Use shutter to make a 15s open-source launch intro with the cashmere-klein theme.` | The agent selects matching shots across the 5 modules, writes the scene, and renders the video |
 | `Present these benchmark numbers with [3-02 Mechanical Odometer Roll] and [3-04 Harmonic Spring Bars].` | Reuses the exact motion recipes with your real numbers and timing |
 | `Use [2-02 6-Blade Mechanical Shutter] between scene 1 and scene 2.` | Swaps only the transition while keeping the surrounding duration and palette intact |
-| `Render scene.html to 4K60 MP4 and mux master_mix.wav.` | Runs `shutter-motion` to output a deterministic `3840×2160` 60fps BT.709 MP4 |
+| `Export the film in 4K60 MP4 and mux my voiceover master_mix.wav.` | The agent runs the built-in deterministic render pipeline for a `3840×2160` 60fps BT.709 MP4 |
 
 Using an AI without skills? Open [`index.html`](./index.html) (or the hosted GitHub Pages gallery), pick any template, and click **Copy Prompt** to paste straight into chat.
 
@@ -90,61 +84,18 @@ Using an AI without skills? Open [`index.html`](./index.html) (or the hosted Git
 
 | Output | Details |
 | --- | --- |
-| **Final MP4** | `1920×1080` or native `3840×2160`, 60fps, H.264 BT.709, optional AAC audio mux via `--audio` |
+| **Final MP4** | `1920×1080` or native `3840×2160`, 60fps, H.264 BT.709, optional audio muxing |
 | **Standalone HTML** | Zero frontend runtime dependencies—open in any browser, edit any copy, color, or timing directly |
-| **PNG Inspection Stills** | Fast lossless frame grabs via `--stills` or `--stills-named` for visual QA before full render |
+| **PNG Inspection Stills** | Keyframe visual QA before full render to catch clipping or layout drift early |
 | **Interactive Gallery** | Root `index.html` with module filtering, 6 live themes, and one-click prompt copy |
 
-## How the renderer works
+## Why it never drops frames
 
-Screen recording relies on `requestAnimationFrame`, dropping frames and drifting out of sync under load. Shutter's CLI (`cli/render.mjs`) steps time deterministically instead:
+Screen recording relies on `requestAnimationFrame`, dropping frames and drifting out of sync under load. Shutter's built-in deterministic pipeline (`cli/render.mjs`) is driven automatically by your agent:
 
-1. Serves your HTML over a temporary local HTTP server and launches Headless Chrome via CDP.
+1. Serves the scene over a temporary local HTTP server and launches Headless Chrome via CDP.
 2. Injects a **Determinism Guard** blocking `Math.random()`, `Date.now()`, and `requestAnimationFrame()` during capture.
-3. Steps `window.__SHUTTER_RENDER_FRAME__(frameIndex)` frame by frame and streams directly into FFmpeg via `image2pipe`.
-
-Expose three hooks on `window` and any HTML scene renders identically on every machine:
-
-```js
-window.__SHUTTER_TOTAL_FRAMES__ = 600; // 10s @ 60fps
-window.__SHUTTER_READY__ = document.fonts ? document.fonts.ready : Promise.resolve();
-window.__SHUTTER_RENDER_FRAME__ = (frameIndex) => {
-  const t = frameIndex / 60;
-  // Drive all CSS3D, SVG, and DOM states strictly from `t`
-};
-```
-
-<details>
-<summary><b>Expand full CLI usage & options</b></summary>
-
-```bash
-# Install globally for the short `shutter` command
-npm install -g shutter-motion
-
-# 1080p60 render
-shutter render --html ./scene.html --out ./out_1080p60.mp4 --fps 60 --duration 10
-
-# Native 4K60 render with audio muxing
-shutter render --html ./scene.html --out ./out_4k60.mp4 --width 3840 --height 2160 --fps 60 --crf 15 --audio ./master_mix.wav
-
-# Export PNG inspection stills only
-shutter render --html ./scene.html --stills 0,120,300 --stills-dir ./stills
-```
-
-| Option | Description | Default |
-| --- | --- | --- |
-| `--html <file>` | Local HTML entry file (served via temporary HTTP server) | — |
-| `--url <url>` | Target HTTP(S) URL (alternative to `--html`) | — |
-| `--out <file.mp4>` | Output MP4 path (omit for stills-only capture) | — |
-| `--width` / `--height` | Viewport dimensions | `1920` / `1080` |
-| `--fps <n>` | Frames per second | `60` |
-| `--frames <n>` / `--duration <sec>` | Exact frame count or duration in seconds | Auto-probed via `__SHUTTER_TOTAL_FRAMES__` |
-| `--audio <file>` | Optional audio track to mux (padded, AAC 192k) | — |
-| `--crf <n>` / `--preset <name>` | H.264 CRF quality and x264 preset | `16` / `medium` |
-| `--stills <f1,f2>` / `--stills-named <k:f>` | Export numbered or named PNG stills | — |
-| `--chrome <path>` | Explicit Chrome/Chromium path (or `CHROME_PATH` env) | Auto-detected |
-
-</details>
+3. Steps `window.__SHUTTER_RENDER_FRAME__(frameIndex)` frame by frame and pipes directly into FFmpeg for BT.709 MP4 output.
 
 ## Requirements & Repository Structure
 
@@ -157,9 +108,9 @@ shutter/
 ├── SKILL.md                    # Agent Skill entry point & 36-recipe index
 ├── index.html                  # Interactive 36-template gallery (single file)
 ├── cli/
-│   └── render.mjs              # Headless Chrome CDP -> FFmpeg deterministic renderer
+│   └── render.mjs              # Built-in deterministic render pipeline invoked by the agent
 ├── assets/
-│   └── preview.jpg             # README 6-shot preview grid
+│   └── preview.gif             # README animated 6-shot preview
 ├── .github/workflows/
 │   └── pages.yml               # GitHub Pages auto-deploy workflow
 ├── CHANGELOG.md                # Release notes
