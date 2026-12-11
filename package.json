@@ -1,7 +1,7 @@
 {
   "name": "shutter-motion",
   "version": "1.0.0",
-  "description": "Pure-code CSS3D/SVG 60fps motion template library (36 templates, 6 themes), deterministic Headless Chrome CDP to FFmpeg CLI renderer, and Agent Skill.",
+  "description": "AI motion skill for Claude Code & Codex — 36 pure-code CSS3D/SVG motion recipes, 6 themes & deterministic 4K60 MP4 export with zero frontend dependencies.",
   "type": "module",
   "bin": {
     "shutter": "./cli/render.mjs",
