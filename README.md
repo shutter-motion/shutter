@@ -6,15 +6,56 @@
 
 **中文** | [English](./README.en.md)
 
-[在线画廊](https://shutter-motion.github.io/shutter/) · [Agent Skill 规范](./SKILL.md) · [更新日志](./CHANGELOG.md) · [MIT License](./LICENSE)
+[▶ 在线画廊](https://shutter-motion.github.io/shutter/) · [Agent Skill 规范](./SKILL.md) · [更新日志](./CHANGELOG.md) · [MIT License](./LICENSE)
+
+</div>
 
 <br />
 
-<img src="./assets/preview.gif" alt="Shutter animated 4-shot preview: Data & Charts, Space & Camera, Transitions, Typography & Titles" width="100%" />
+## 实时预览：5 大模块 · 36 套镜头 · 6 套主题
 
-<sub>从左到右、从上到下：03 数字与图表 · 01 空间与运镜 · 02 转场与衔接 · 05 文字与标题</sub>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m01-space.gif" alt="01 空间与运镜" width="100%" /></a><br />
+      <b>01 空间与运镜 · 6 套</b>（<code>1-01</code>–<code>1-06</code>）<br />
+      <sub>Z 轴三层景深剥离 · CSS3D 环形卡片转台 · 视差推拉景深窗 · Orb Rail 光轨巡航 · 3D 透视翻转卡 · 光学焦点呼吸缩放</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m02-transitions.gif" alt="02 转场与衔接" width="100%" /></a><br />
+      <b>02 转场与衔接 · 6 套</b>（<code>2-01</code>–<code>2-06</code>）<br />
+      <sub>18° 光学斜刀擦除 · 六叶机械快门光圈 · 光梭破框接力 · 灵动状态胶囊展开 · 双屏遮罩擦除 · 脉冲涟漪扩散切场</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m03-data.gif" alt="03 数字与图表" width="100%" /></a><br />
+      <b>03 数字与图表 · 8 套</b>（<code>3-01</code>–<code>3-08</code>）<br />
+      <sub>96% 双波液面灌满 · 机械里程滚数翻牌 · 脉冲圆环进度仪表 · 谐波弹簧柱阵 · 贝塞尔生长曲线 · 雷达扫描盘 · 指针仪表 · 对比双柱</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m04-structure.gif" alt="04 语义与结构" width="100%" /></a><br />
+      <b>04 语义与结构 · 8 套</b>（<code>4-01</code>–<code>4-08</code>）<br />
+      <sub>四节点因果拓扑脉冲 · 3×3 鼓点累格矩阵 · Bento 模块分裂聚焦 · Before/After 交互滑杆 · 三步进度链 · 层级脉冲树 · 闭环星轨 · 舞台聚光灯</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m05-typography.gif" alt="05 文字与标题" width="100%" /></a><br />
+      <b>05 文字与标题 · 8 套</b>（<code>5-01</code>–<code>5-08</code>）<br />
+      <sub>蓄力重锤落字 · 香槟金 110° 扫光 · 字形镂空流光 · 气口毛玻璃字幕 · 逐字遮罩上浮 · 终端打字机 · 金句荧光划线 · 弹性 3D 徽章</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m06-themes.gif" alt="6 套视觉主题一键切换" width="100%" /></a><br />
+      <b>6 套旗舰主题 · 动作与配色彻底解耦</b><br />
+      <sub><code>obsidian-champagne</code> 黑曜香槟 · <code>cashmere-klein</code> 羊绒米白×克莱因蓝 · <code>neon-cyber</code> 霓虹青粉 · <code>signal-orange</code> 机能橙 · <code>glacier-silver</code> 冰川钛蓝 · <code>emerald-jade</code> 翡翠黑金</sub>
+    </td>
+  </tr>
+</table>
 
-</div>
+<p align="center">
+  <b><a href="https://shutter-motion.github.io/shutter/">▶ 打开在线画廊，实时切换 6 套主题并一键复制全部 36 套模板提示词</a></b>
+</p>
 
 ## 它能做什么
 
@@ -68,18 +109,6 @@ ln -s "$(pwd)" ~/.codex/skills/shutter    # Codex
 
 不想装 Skill？直接打开[在线画廊](https://shutter-motion.github.io/shutter/)，挑中任意模板后点「复制提示词」粘贴进任意 AI 对话即可。
 
-## 36 套镜头库（5 大模块 × 6 套主题）
-
-| 模块 | 数量 | 代表镜头 |
-| --- | --- | --- |
-| **01 空间与运镜** (`1-01`–`1-06`) | 6 套 | Z 轴三层景深剥离、CSS3D 环形卡片转台、视差推拉景深窗、Orb Rail 光轨折线巡航、3D 透视翻转卡、光学焦点呼吸缩放 |
-| **02 转场与衔接** (`2-01`–`2-06`) | 6 套 | 18° 光学斜刀擦除、六叶机械快门光圈、光梭破框接力、灵动状态胶囊展开、双屏遮罩擦除、脉冲涟漪扩散切场 |
-| **03 数字与图表** (`3-01`–`3-08`) | 8 套 | 96% 双波液面灌满、机械里程滚数翻牌、脉冲圆环进度仪表、谐波弹簧柱阵、贝塞尔生长曲线、雷达扫描脉冲盘、模拟指针仪表盘、弹性对比双柱卡 |
-| **04 语义与结构** (`4-01`–`4-08`) | 8 套 | 四节点因果拓扑脉冲、3×3 鼓点累格矩阵、Bento 模块分裂聚焦、优劣对比交互滑杆、三步进度链条、层级架构脉冲树、闭环星轨流程圈、舞台聚光灯焦点扫掠 |
-| **05 文字与标题** (`5-01`–`5-08`) | 8 套 | 蓄力重锤落字与扫光、香槟金 110° 斜向扫光标题、字形镂空流光扫描、气口毛玻璃胶囊字幕、逐字遮罩弹性上浮、终端打字机与呼吸光标、重点金句荧光划线、物理弹性徽章弹跳 |
-
-**内置 6 套视觉主题（通过 `data-theme` 一键切换）**：`obsidian-champagne`（黑曜香槟）、`cashmere-klein`（羊绒米白 × 克莱因蓝）、`neon-cyber`（霓虹青粉）、`signal-orange`（工业机能橙）、`glacier-silver`（冰川钛蓝）、`emerald-jade`（翡翠黑金）。
-
 ## 你会拿到什么
 
 | 产出 | 说明 |
@@ -87,7 +116,7 @@ ln -s "$(pwd)" ~/.codex/skills/shutter    # Codex
 | **成品 MP4** | `1920×1080` 或原生 `3840×2160`，60fps，H.264 BT.709，支持音轨混流 |
 | **单文件 HTML 源码** | 零第三方 JS 依赖，浏览器打开即可预览，任何文案、字号、配色和时长随时可改 |
 | **关键帧 PNG 静帧** | 渲染长片前自动抓关键帧做逐幕视觉质检，确认无遮挡、无溢出再出全片 |
-| **交互式模板画廊** | 根目录 `index.html`，支持模块筛选、6 主题实时换肤与一键复制模板提示词 |
+| **交互式在线画廊** | 支持模块筛选、6 套主题实时换肤与一键复制模板提示词 |
 
 ## 为什么不掉帧
 
@@ -110,7 +139,12 @@ shutter/
 ├── cli/
 │   └── render.mjs              # Agent 内置调用的确定性渲染管线
 ├── assets/
-│   └── preview.gif             # README 4 镜头动态预览图
+│   ├── m01-space.gif           # 01 空间与运镜动图
+│   ├── m02-transitions.gif     # 02 转场与衔接动图
+│   ├── m03-data.gif            # 03 数字与图表彰显动图
+│   ├── m04-structure.gif       # 04 语义与结构动图
+│   ├── m05-typography.gif      # 05 文字与标题动图
+│   └── m06-themes.gif          # 6 套主题实时换肤动图
 ├── .github/workflows/
 │   └── pages.yml               # GitHub Pages 自动部署工作流
 ├── CHANGELOG.md                # 版本发布日志

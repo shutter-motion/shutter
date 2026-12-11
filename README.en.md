@@ -6,15 +6,56 @@
 
 [中文](./README.md) | **English**
 
-[Live Gallery](https://shutter-motion.github.io/shutter/) · [Agent Skill Spec](./SKILL.md) · [Changelog](./CHANGELOG.md) · [MIT License](./LICENSE)
+[▶ Live Gallery](https://shutter-motion.github.io/shutter/) · [Agent Skill Spec](./SKILL.md) · [Changelog](./CHANGELOG.md) · [MIT License](./LICENSE)
+
+</div>
 
 <br />
 
-<img src="./assets/preview.gif" alt="Shutter animated 4-shot preview: Data & Charts, Space & Camera, Transitions, Typography & Titles" width="100%" />
+## Live Preview: 5 Modules · 36 Recipes · 6 Themes
 
-<sub>Left to right, top to bottom: 03 Data & Charts · 01 Space & Camera · 02 Transitions · 05 Typography & Titles</sub>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m01-space.gif" alt="01 Space & Camera" width="100%" /></a><br />
+      <b>01 Space & Camera · 6 recipes</b> (<code>1-01</code>–<code>1-06</code>)<br />
+      <sub>Z-Axis 3-Layer Depth Peel · CSS3D Carousel Turntable · Parallax Depth Window · Orb Rail Cruise · 3D Flip Card · Optical Focus Zoom</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m02-transitions.gif" alt="02 Transitions & Cuts" width="100%" /></a><br />
+      <b>02 Transitions & Cuts · 6 recipes</b> (<code>2-01</code>–<code>2-06</code>)<br />
+      <sub>18° Optical Blade Wipe · 6-Blade Mechanical Shutter · Light Shuttle Relay · Dynamic Pill Expand · Split-Mask Wipe · Pulse Ripple Cut</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m03-data.gif" alt="03 Data & Charts" width="100%" /></a><br />
+      <b>03 Data & Charts · 8 recipes</b> (<code>3-01</code>–<code>3-08</code>)<br />
+      <sub>96% Dual-Wave Liquid Fill · Mechanical Odometer Roll · Pulse Ring Gauge · Harmonic Spring Bars · Bezier Growth Curve · Radar Sweep · Needle Gauge · Comparison Bars</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m04-structure.gif" alt="04 Semantics & Structure" width="100%" /></a><br />
+      <b>04 Semantics & Structure · 8 recipes</b> (<code>4-01</code>–<code>4-08</code>)<br />
+      <sub>4-Node Causal Topology · 3×3 Beat Matrix · Bento Split Focus · Before/After Slider · 3-Step Chain · Hierarchy Pulse Tree · Orbit Ring · Spotlight Sweep</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m05-typography.gif" alt="05 Typography & Titles" width="100%" /></a><br />
+      <b>05 Typography & Titles · 8 recipes</b> (<code>5-01</code>–<code>5-08</code>)<br />
+      <sub>Z-Slam Hammer Title · Champagne 110° Gloss · Hollow Outline Scan · Frosted Caption Pill · Baseline Word Rise · Terminal Typewriter · Fluorescent Underline · 3D Badge Bounce</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://shutter-motion.github.io/shutter/"><img src="./assets/m06-themes.gif" alt="6 Built-In Themes Live Switch" width="100%" /></a><br />
+      <b>6 Built-In Themes · Decoupled from Motion</b><br />
+      <sub><code>obsidian-champagne</code> · <code>cashmere-klein</code> · <code>neon-cyber</code> · <code>signal-orange</code> · <code>glacier-silver</code> · <code>emerald-jade</code></sub>
+    </td>
+  </tr>
+</table>
 
-</div>
+<p align="center">
+  <b><a href="https://shutter-motion.github.io/shutter/">▶ Open the Live Gallery to switch all 6 themes interactively and copy prompts for all 36 recipes</a></b>
+</p>
 
 ## What it does
 
@@ -68,18 +109,6 @@ Just describe the film. No commands to memorize.
 
 Using an AI without skills? Open the [Live Gallery](https://shutter-motion.github.io/shutter/), pick any template, and click **Copy Prompt** to paste straight into chat.
 
-## Shot Library (5 Modules · 36 Recipes · 6 Themes)
-
-| Module | Count | Recipes Included |
-| --- | --- | --- |
-| **01 Space & Camera** (`1-01`–`1-06`) | 6 | Z-Axis 3-Layer Depth Peel, CSS3D Carousel Turntable, Parallax Depth Window, Orb Rail Circuit Cruise, 3D Perspective Flip Card, Optical Focus Breath Zoom |
-| **02 Transitions & Cuts** (`2-01`–`2-06`) | 6 | 18° Optical Blade Wipe, 6-Blade Mechanical Shutter, Light Shuttle Relay, Dynamic Pill Expand, Split-Mask Wipe Reveal, Pulse Ripple Cut |
-| **03 Data & Charts** (`3-01`–`3-08`) | 8 | 96% Dual-Wave Liquid Fill, Mechanical Odometer Roll, Pulse Ring Gauge, Harmonic Spring Bars, Bezier Growth Curve, Radar Sweep Disc, Analog Needle Gauge, Elastic Comparison Bars |
-| **04 Semantics & Structure** (`4-01`–`4-08`) | 8 | 4-Node Causal Topology Pulse, 3×3 Beat Matrix, Bento Split Focus, Before/After Slider, 3-Step Progress Chain, Hierarchy Pulse Tree, Closed-Loop Orbit Ring, Stage Spotlight Sweep |
-| **05 Typography & Titles** (`5-01`–`5-08`) | 8 | Z-Slam Hammer Title & Sweep, Champagne 110° Gloss Title, Hollow Outline Light Scan, Frosted Broadcast Caption Pill, Baseline Masked Word Rise, Terminal Typewriter & Cursor, Key Quote Fluorescent Underline, Elastic 3D Badge Bounce |
-
-**6 Built-In Themes (`data-theme`)**: `obsidian-champagne`, `cashmere-klein`, `neon-cyber`, `signal-orange`, `glacier-silver`, `emerald-jade`.
-
 ## What you get
 
 | Output | Details |
@@ -87,7 +116,7 @@ Using an AI without skills? Open the [Live Gallery](https://shutter-motion.githu
 | **Final MP4** | `1920×1080` or native `3840×2160`, 60fps, H.264 BT.709, optional audio muxing |
 | **Standalone HTML** | Zero frontend runtime dependencies—open in any browser, edit any copy, color, or timing directly |
 | **PNG Inspection Stills** | Keyframe visual QA before full render to catch clipping or layout drift early |
-| **Interactive Gallery** | Root `index.html` with module filtering, 6 live themes, and one-click prompt copy |
+| **Interactive Live Gallery** | Module filtering, live switching across all 6 themes, and one-click prompt copy |
 
 ## Why it never drops frames
 
@@ -110,7 +139,12 @@ shutter/
 ├── cli/
 │   └── render.mjs              # Built-in deterministic render pipeline invoked by the agent
 ├── assets/
-│   └── preview.gif             # README animated 4-shot preview
+│   ├── m01-space.gif           # 01 Space & Camera preview
+│   ├── m02-transitions.gif     # 02 Transitions & Cuts preview
+│   ├── m03-data.gif            # 03 Data & Charts preview
+│   ├── m04-structure.gif       # 04 Semantics & Structure preview
+│   ├── m05-typography.gif      # 05 Typography & Titles preview
+│   └── m06-themes.gif          # 6 Built-In Themes live switch preview
 ├── .github/workflows/
 │   └── pages.yml               # GitHub Pages auto-deploy workflow
 ├── CHANGELOG.md                # Release notes
