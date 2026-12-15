@@ -1,39 +1,34 @@
 {
   "name": "shutter-motion",
-  "version": "1.0.0",
-  "description": "AI motion skill for Claude Code & Codex — 36 pure-code CSS3D/SVG motion recipes, 6 themes & deterministic 4K60 MP4 export with zero frontend dependencies.",
+  "version": "2.0.0",
+  "description": "Pure-code CSS3D & SVG physical motion template library and Agent Skill — 5 modules, 36 standalone 60fps templates, 6 decoupled visual themes, and an interactive live gallery.",
+  "homepage": "https://shutter-motion.github.io/shutter/",
   "type": "module",
-  "bin": {
-    "shutter": "./cli/render.mjs",
-    "shutter-motion": "./cli/render.mjs"
-  },
   "files": [
-    "cli/",
     "SKILL.md",
     "index.html",
     "bruce_avatar.png",
+    "assets/brand/",
+    "assets/themes/",
+    "assets/editorial_media/",
+    "assets/CREDITS.md",
     "README.md",
     "README.en.md",
     "CHANGELOG.md",
     "LICENSE"
   ],
-  "scripts": {
-    "render": "node ./cli/render.mjs"
-  },
   "keywords": [
     "motion-graphics",
     "css3d",
     "svg-animation",
-    "video-renderer",
-    "headless-chrome",
-    "ffmpeg",
+    "motion-templates",
+    "pure-code",
     "agent-skill",
+    "claude-code",
+    "codex",
     "shutter"
   ],
   "author": "Bruce (@yort-feng)",
   "license": "MIT",
-  "repository": "shutter-motion/shutter",
-  "engines": {
-    "node": ">=22.0.0"
-  }
+  "repository": "shutter-motion/shutter"
 }

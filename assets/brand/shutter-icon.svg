@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Shutter · 36 Project Icon">
+  <defs>
+    <radialGradient id="proj-bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#FBF8F2"/>
+      <stop offset="65%" stop-color="#F3EEE3"/>
+      <stop offset="100%" stop-color="#E6DEC8"/>
+    </radialGradient>
+    <linearGradient id="proj-ink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#29241F"/>
+      <stop offset="100%" stop-color="#14110E"/>
+    </linearGradient>
+    <linearGradient id="proj-bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2B48A"/>
+      <stop offset="48%" stop-color="#B8743F"/>
+      <stop offset="100%" stop-color="#8E5224"/>
+    </linearGradient>
+    <clipPath id="proj-iris-clip">
+      <circle cx="256" cy="256" r="168"/>
+    </clipPath>
+  </defs>
+
+  <!-- Ivory Paper Rounded Badge -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#proj-bg)" stroke="#1A1714" stroke-opacity="0.16" stroke-width="4"/>
+
+  <!-- Precision Brass & Ink Aperture Ring -->
+  <circle cx="256" cy="256" r="192" fill="none" stroke="#1A1714" stroke-opacity="0.14" stroke-width="2"/>
+  <circle cx="256" cy="256" r="178" fill="none" stroke="#B8743F" stroke-opacity="0.38" stroke-width="1.5" stroke-dasharray="4 8"/>
+
+  <!-- 6-Blade Mechanical Shutter Iris (Ink Black + 1 Antique Bronze Accent Blade) -->
+  <g clip-path="url(#proj-iris-clip)">
+    <polygon points="231.5,188 512,188 386,-78" fill="url(#proj-bronze)" transform="rotate(0 256 256)"/>
+    <polygon points="231.5,188 512,188 386,-78" fill="url(#proj-ink)" transform="rotate(60 256 256)"/>
+    <polygon points="231.5,188 512,188 386,-78" fill="url(#proj-ink)" transform="rotate(120 256 256)"/>
+    <polygon points="231.5,188 512,188 386,-78" fill="url(#proj-ink)" transform="rotate(180 256 256)"/>
+    <polygon points="231.5,188 512,188 386,-78" fill="url(#proj-ink)" transform="rotate(240 256 256)"/>
+    <polygon points="231.5,188 512,188 386,-78" fill="url(#proj-ink)" transform="rotate(300 256 256)"/>
+  </g>
+
+  <!-- Center Bronze Focal Orb -->
+  <circle cx="256" cy="256" r="24" fill="url(#proj-bronze)"/>
+  <circle cx="256" cy="256" r="9" fill="#FBF8F2"/>
+</svg>

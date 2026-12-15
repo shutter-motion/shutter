@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="shutter-motion Organization Icon">
+  <defs>
+    <radialGradient id="org-bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#25201B"/>
+      <stop offset="58%" stop-color="#1A1714"/>
+      <stop offset="100%" stop-color="#100E0C"/>
+    </radialGradient>
+    <linearGradient id="org-blade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBF8F2"/>
+      <stop offset="100%" stop-color="#E6DEC8"/>
+    </linearGradient>
+    <linearGradient id="org-bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2B48A"/>
+      <stop offset="52%" stop-color="#B8743F"/>
+      <stop offset="100%" stop-color="#8E5224"/>
+    </linearGradient>
+    <clipPath id="org-iris-clip">
+      <circle cx="256" cy="256" r="168"/>
+    </clipPath>
+  </defs>
+
+  <!-- Full-bleed Ink Canvas (GitHub crops org avatars cleanly to rounded-square or circle) -->
+  <rect width="512" height="512" fill="url(#org-bg)"/>
+
+  <!-- Subtle Precision Outer Calibration Ring -->
+  <circle cx="256" cy="256" r="212" fill="none" stroke="#B8743F" stroke-width="1.5" stroke-opacity="0.34"/>
+  <circle cx="256" cy="256" r="186" fill="none" stroke="#F3EEE3" stroke-width="1.2" stroke-opacity="0.16" stroke-dasharray="3 9"/>
+
+  <!-- 4 Cardinal Optical Tick Marks -->
+  <g stroke="#E2B48A" stroke-width="2.5" stroke-linecap="round" opacity="0.72">
+    <line x1="256" y1="30" x2="256" y2="52"/>
+    <line x1="256" y1="460" x2="256" y2="482"/>
+    <line x1="30" y1="256" x2="52" y2="256"/>
+    <line x1="460" y1="256" x2="482" y2="256"/>
+  </g>
+
+  <!-- 6-Blade Mechanical Shutter Iris -->
+  <g clip-path="url(#org-iris-clip)">
+    <polygon points="231.5,188 512,188 386,-78" fill="url(#org-bronze)" transform="rotate(0 256 256)"/>
+    <polygon points="231.5,188 512,188 386,-78" fill="url(#org-blade)" transform="rotate(60 256 256)"/>
+    <polygon points="231.5,188 512,188 386,-78" fill="url(#org-blade)" transform="rotate(120 256 256)"/>
+    <polygon points="231.5,188 512,188 386,-78" fill="url(#org-blade)" transform="rotate(180 256 256)"/>
+    <polygon points="231.5,188 512,188 386,-78" fill="url(#org-blade)" transform="rotate(240 256 256)"/>
+    <polygon points="231.5,188 512,188 386,-78" fill="url(#org-blade)" transform="rotate(300 256 256)"/>
+  </g>
+
+  <!-- Center Focal Orb (Shutter Aperture Core) -->
+  <circle cx="256" cy="256" r="30" fill="#1A1714" stroke="#B8743F" stroke-width="3" stroke-opacity="0.7"/>
+  <circle cx="256" cy="256" r="14" fill="url(#org-bronze)"/>
+</svg>
