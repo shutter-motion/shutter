@@ -23,9 +23,9 @@ jobs:
 
       - name: Assemble static site
         run: |
-          mkdir -p _site
-          cp index.html _site/
-          cp bruce_avatar.png _site/
+          mkdir -p _site/assets
+          cp index.html bruce_avatar.png _site/
+          cp -r assets/editorial_media assets/brand _site/assets/
           touch _site/.nojekyll
 
       - name: Setup Pages
