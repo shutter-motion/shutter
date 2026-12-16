@@ -13,15 +13,51 @@ Shutter is a **pure-code motion template library** consisting of **36 standalone
 2. **Interactive Live Gallery (`index.html`)**: Single-file browser gallery to preview all 36 templates, switch across all 6 visual themes live, and copy ready-made code or AI prompts in one click.
 3. **Agent Skill (`SKILL.md`)**: Canonical catalog, visual theme tokens, media grading recipe, and authoring guidelines for AI coding tools.
 
-## 2. Template Catalog (5 Modules · 36 Templates)
+## 2. Template Catalog & Standalone Files (5 Modules · 36 Templates)
 
-Open `index.html` to preview all 36 templates live across 6 themes:
+Each template is exported as a **zero-dependency, immediately runnable standalone HTML file** in `templates/` (with `window.renderAt(t)` and `requestAnimationFrame` built in). **AI coding tools should read the target `templates/{id}-{slug}.html` file directly** rather than parsing the full `index.html` gallery.
 
-1. **01 空间与运镜 (`1-01` – `1-06`)**: Z 轴三层景深剥离 (`1-01`), CSS3D 环形卡片转台 (`1-02`), 视差推拉景深窗 (`1-03`), 光轨巡航 (`1-04`), 3D 透视翻转卡 (`1-05`), 光学焦点呼吸缩放 (`1-06`).
-2. **02 转场与衔接 (`2-01` – `2-06`)**: 18° 光学斜刀擦除 (`2-01`), 六叶机械快门光圈 (`2-02`), 光梭破框接力 (`2-03`), 灵动状态胶囊展开 (`2-04`), 双屏遮罩擦除 (`2-05`), 脉冲涟漪扩散切场 (`2-06`).
-3. **03 数字与图表 (`3-01` – `3-08`)**: 96% 双波液面灌满 (`3-01`), 机械里程滚数翻牌 (`3-02`), 脉冲圆环进度仪表 (`3-03`), 谐波弹簧柱阵 (`3-04`), 贝塞尔生长曲线 (`3-05`), 雷达扫描盘 (`3-06`), 模拟指针仪表 (`3-07`), 弹性对比双柱 (`3-08`).
-4. **04 语义与结构 (`4-01` – `4-08`)**: 四节点因果拓扑脉冲 (`4-01`), 3×3 鼓点累格矩阵 (`4-02`), Bento 模块分裂聚焦 (`4-03`), Before/After 交互滑杆 (`4-04`), 三步进度链 (`4-05`), 层级脉冲树 (`4-06`), 闭环星轨 (`4-07`), 舞台聚光灯 (`4-08`).
-5. **05 文字与标题 (`5-01` – `5-08`)**: 蓄力重锤落字 (`5-01`), 110° 金属扫光标题 (`5-02`), 字形镂空流光 (`5-03`), 气口毛玻璃字幕 (`5-04`), 逐字遮罩上浮 (`5-05`), 终端打字机 (`5-06`), 金句荧光划线 (`5-07`), 弹性 3D 徽章 (`5-08`).
+1. **01 空间与运镜 (`1-01` – `1-06`)**:
+   - `1-01` Z 轴三层景深剥离 → `templates/1-01-z-depth-peel.html`
+   - `1-02` CSS3D 环形卡片转台 → `templates/1-02-css3d-turntable.html`
+   - `1-03` 视差推拉景深窗 → `templates/1-03-parallax-depth-window.html`
+   - `1-04` 光轨折线巡航 → `templates/1-04-orb-rail-cruise.html`
+   - `1-05` 3D 透视翻转卡 → `templates/1-05-perspective-flip-card.html`
+   - `1-06` 光学焦点呼吸缩放 → `templates/1-06-optical-focus-breathe.html`
+2. **02 转场与衔接 (`2-01` – `2-06`)**:
+   - `2-01` 18° 光学斜刀擦除 → `templates/2-01-optical-blade-wipe.html`
+   - `2-02` 六叶机械快门光圈 → `templates/2-02-six-blade-iris-shutter.html`
+   - `2-03` 光梭破框接力 → `templates/2-03-light-shuttle-relay.html`
+   - `2-04` 灵动状态胶囊展开 → `templates/2-04-dynamic-status-capsule.html`
+   - `2-05` 双屏遮罩擦除换面 → `templates/2-05-split-mask-wipe.html`
+   - `2-06` 脉冲涟漪扩散切场 → `templates/2-06-ripple-mask-transition.html`
+3. **03 数字与图表 (`3-01` – `3-08`)**:
+   - `3-01` 96% 双波液面灌满 → `templates/3-01-liquid-fill-metric.html`
+   - `3-02` 机械里程滚数翻牌 → `templates/3-02-mechanical-odometer.html`
+   - `3-03` 脉冲圆环进度仪表 → `templates/3-03-pulse-ring-gauge.html`
+   - `3-04` 谐波弹簧柱阵 → `templates/3-04-harmonic-spring-bars.html`
+   - `3-05` 贝塞尔生长曲线 → `templates/3-05-bezier-growth-curve.html`
+   - `3-06` 雷达扫描脉冲盘 → `templates/3-06-radar-pulse-sweep.html`
+   - `3-07` 模拟指针仪表盘 → `templates/3-07-analog-needle-gauge.html`
+   - `3-08` 弹性对比双柱卡 → `templates/3-08-elastic-compare-bars.html`
+4. **04 语义与结构 (`4-01` – `4-08`)**:
+   - `4-01` 四节点因果拓扑脉冲 → `templates/4-01-causal-topology-pulse.html`
+   - `4-02` 3×3 鼓点累格矩阵 → `templates/4-02-rhythm-matrix-grid.html`
+   - `4-03` Bento 模块分裂聚焦 → `templates/4-03-bento-split-focus.html`
+   - `4-04` 优劣对比交互滑杆 → `templates/4-04-before-after-slider.html`
+   - `4-05` 三步进度链条点亮 → `templates/4-05-three-step-progress-chain.html`
+   - `4-06` 层级架构脉冲树 → `templates/4-06-hierarchy-pulse-tree.html`
+   - `4-07` 闭环星轨流程圈 → `templates/4-07-closed-loop-orbit.html`
+   - `4-08` 舞台聚光灯焦点扫掠 → `templates/4-08-stage-spotlight-sweep.html`
+5. **05 文字与标题 (`5-01` – `5-08`)**:
+   - `5-01` 蓄力重锤落字与扫光 → `templates/5-01-hammer-drop-headline.html`
+   - `5-02` 古铜斜向扫光标题 → `templates/5-02-metallic-sheen-title.html`
+   - `5-03` 字形镂空流光扫描 → `templates/5-03-hollow-stroke-sweep.html`
+   - `5-04` 气口毛玻璃胶囊字幕 → `templates/5-04-glass-capsule-subtitle.html`
+   - `5-05` 逐字遮罩弹性上浮 → `templates/5-05-masked-char-rise.html`
+   - `5-06` 终端打字机与呼吸光标 → `templates/5-06-terminal-typewriter.html`
+   - `5-07` 重点金句荧光划线 → `templates/5-07-highlighter-underline.html`
+   - `5-08` 物理弹性徽章弹跳 → `templates/5-08-spring-3d-badge.html`
 
 ## 3. Built-In Visual Themes (6 Presets)
 

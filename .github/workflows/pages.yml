@@ -21,10 +21,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify all 36 standalone templates & copy outputs
+        run: node scripts/verify-templates.mjs
+
       - name: Assemble static site
         run: |
           mkdir -p _site/assets
           cp index.html bruce_avatar.png _site/
+          cp -r templates _site/templates
           cp -r assets/editorial_media assets/brand _site/assets/
           touch _site/.nojekyll
 

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="ivory-bronze">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHUTTER · 5-01 蓄力重锤落字与扫光</title>
+  <style>
+    :root, html[data-theme="ivory-bronze"] {
+      --bg-stage: radial-gradient(circle at 50% 42%, #F3EEE3 0%, #EAE3D4 60%, #DFD6C4 100%);
+      --bg-void: #F3EEE3;
+      --bg-nav: rgba(243, 238, 227, 0.90);
+      --bg-card: #FBF8F2;
+      --bg-panel: #F2EDE3;
+      --bg-drawer: linear-gradient(180deg, #FBF8F2 0%, #F3EEE3 100%);
+      --bg-pill: rgba(26, 23, 20, 0.05);
+      --bg-pill-active: rgba(184, 116, 63, 0.14);
+      --border-subtle: rgba(26, 23, 20, 0.10);
+      --border-rim: rgba(184, 116, 63, 0.52);
+      --border-rim-soft: rgba(26, 23, 20, 0.14);
+      --dot-grid: rgba(26, 23, 20, 0.07);
+      --ambient-glow: radial-gradient(ellipse at center, rgba(184, 116, 63, 0.08) 0%, rgba(184, 116, 63, 0.02) 48%, transparent 72%);
+      --accent: #B8743F;
+      --accent-2: #8E5224;
+      --accent-light: #E2B48A;
+      --accent-deep: #6E3E1C;
+      --accent-glow: rgba(184, 116, 63, 0.24);
+      --text-main: #1A1714;
+      --text-sub: rgba(26, 23, 20, 0.58);
+      --text-dim: rgba(26, 23, 20, 0.55);
+      --text-on-accent: #F3EEE3;
+      --bar-muted: rgba(26, 23, 20, 0.16);
+      --ring-track: #E8E1D4;
+      --shadow-card: 0 40px 90px rgba(70, 50, 30, 0.20);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-void);
+      background-image: radial-gradient(var(--dot-grid) 1.3px, transparent 1.3px), var(--bg-stage);
+      background-size: 48px 48px, cover;
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif;
+    }
+    .shutter-card {
+      position: relative;
+      width: min(560px, 92vw);
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-rim-soft);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .shutter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .shutter-badge {
+      font-family: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-pill-active);
+      border: 1px solid var(--border-rim-soft);
+    }
+    .shutter-replay {
+      appearance: none;
+      border: 1px solid var(--border-rim-soft);
+      background: var(--bg-pill);
+      color: var(--text-sub);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .shutter-replay:hover { border-color: var(--border-rim); color: var(--accent); }
+    .shutter-stage {
+      height: 280px;
+      border-radius: 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 720px;
+      cursor: pointer;
+    }
+    .shutter-stage-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(1.18);
+    }
+    .shutter-meta { font-size: 13px; color: var(--text-sub); line-height: 1.45; }
+    .shutter-meta strong { color: var(--text-main); margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <main class="shutter-card" id="shutter-5-01">
+    <div class="shutter-head">
+      <span class="shutter-badge">5-01 · 文字与标题 · 象牙古铜</span>
+      <button class="shutter-replay" id="shutter-replay" type="button">↻ 重播</button>
+    </div>
+    <div class="shutter-stage" id="shutter-stage-wrap" data-template="5-01" title="点击重播">
+      <div class="shutter-stage-inner" id="shutter-stage"></div>
+    </div>
+    <p class="shutter-meta"><strong>蓄力重锤落字与扫光</strong>核心动词从 translateZ(220px) 重锤砸落激起波纹，随后斜向高光扫字。</p>
+  </main>
+  <script>
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const clamp01 = (v) => clamp(v, 0, 1);
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const invLerp = (a, b, v) => clamp01((v - a) / (b - a));
+    const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+    const easeOutQuart = (t) => 1 - Math.pow(1 - clamp01(t), 4);
+    const easeInOutCubic = (t) => { const x = clamp01(t); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    function easeOutBack(t, s = 1.25) { const x = clamp01(t); const c3 = s + 1; return 1 + c3 * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); }
+    function physicalImpulse(localT, { anticDur = 0.13, burstDur = 0.26, settleDur = 0.34, anticDepth = -0.14, overshoot = 0.25 } = {}) {
+      if (localT <= 0) return 0;
+      if (localT < anticDur) return anticDepth * easeInOutCubic(localT / anticDur);
+      const t1 = localT - anticDur;
+      if (t1 < burstDur) return lerp(anticDepth, 1.0 + overshoot, easeOutQuart(t1 / burstDur));
+      const t2 = t1 - burstDur;
+      if (t2 < settleDur) return lerp(1.0 + overshoot, 1.0, easeOutCubic(t2 / settleDur));
+      return 1.0;
+    }
+    function samplePolyline(pts, u) {
+      const cu = clamp01(u); const lens = []; let total = 0;
+      for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); lens.push(l); total += l; }
+      let target = cu * total;
+      for (let i = 0; i < lens.length; i++) {
+        if (target <= lens[i] || i === lens.length - 1) { const f = lens[i] > 0 ? target / lens[i] : 0; return { x: lerp(pts[i][0], pts[i + 1][0], f), y: lerp(pts[i][1], pts[i + 1][1], f) }; }
+        target -= lens[i];
+      }
+      return { x: pts[pts.length - 1][0], y: pts[pts.length - 1][1] };
+    }
+    function sampleCubicBezier(p0, p1, p2, p3, u) {
+      const cu = clamp01(u), mt = 1 - cu;
+      return { x: mt*mt*mt*p0[0] + 3*mt*mt*cu*p1[0] + 3*mt*cu*cu*p2[0] + cu*cu*cu*p3[0], y: mt*mt*mt*p0[1] + 3*mt*mt*cu*p1[1] + 3*mt*cu*cu*p2[1] + cu*cu*cu*p3[1] };
+    }
+
+    const SHUTTER_CONFIG = {
+      template: "5-01",
+      name: "蓄力重锤落字与扫光",
+      theme: "ivory-bronze",
+      overshoot: 0.25,
+      staggerMs: 40,
+      speed: 1.00
+    };
+
+    function mount(container) {
+          container.innerHTML = `
+            <div style="position:relative;display:flex;align-items:center;gap:4px;font-size:24px;font-weight:900;transform-style:preserve-3d;">
+              <span style="color:var(--text-main);">把观点</span>
+              <span style="position:relative;display:inline-flex;align-items:center;justify-content:center;">
+                <span class="rip" style="position:absolute;width:62px;height:62px;border-radius:50%;border:2.5px solid var(--accent-light);box-shadow:0 0 18px var(--accent-glow);opacity:0;"></span>
+                <span class="hm" style="display:inline-block;font-size:38px;color:var(--accent);text-shadow:0 0 18px var(--accent-glow);">「砸」</span>
+              </span>
+              <span style="color:var(--text-main);">进脑子</span>
+            </div>`;
+          const hm = container.querySelector('.hm'), rip = container.querySelector('.rip');
+          return (t, params) => {
+            const c = t % 3.0;
+            if (c < 0.25) {
+              hm.style.opacity = '0'; hm.style.transform = 'translateZ(200px) scale(2.1)'; rip.style.opacity = '0';
+            } else {
+              const drop = easeOutQuart(invLerp(0.25, 0.62, c));
+              const bounce = c > 0.62 ? 1 + Math.sin((c - 0.62) * 18) * Math.exp(-(c - 0.62) * 8) * params.overshoot * 0.35 : 1;
+              hm.style.opacity = '1';
+              hm.style.transform = `translateZ(${lerp(200, 0, drop).toFixed(1)}px) scale(${(lerp(2.1, 1.0, drop) * bounce).toFixed(3)})`;
+              const rt = c - 0.62;
+              if (rt >= 0 && rt < 0.6) {
+                const ru = rt / 0.6;
+                rip.style.opacity = Math.pow(1 - ru, 1.6).toFixed(2);
+                rip.style.transform = `scale(${lerp(0.35, 2.3, easeOutQuart(ru)).toFixed(2)})`;
+              } else { rip.style.opacity = '0'; }
+            }
+          };
+        }
+
+    const stage = document.getElementById('shutter-stage');
+    const update = mount(stage);
+    let bootMs = performance.now();
+
+    // Deterministic time-stepping hook for headless video capture (60fps)
+    window.renderAt = (t) => update(Math.max(0, t), SHUTTER_CONFIG);
+
+    function replay() { bootMs = performance.now(); }
+    document.getElementById('shutter-replay').addEventListener('click', replay);
+    document.getElementById('shutter-stage-wrap').addEventListener('click', replay);
+
+    function frame(nowMs) {
+      const t = ((nowMs - bootMs) / 1000) * SHUTTER_CONFIG.speed;
+      window.renderAt(t);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

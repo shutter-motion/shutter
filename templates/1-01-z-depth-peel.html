@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="ivory-bronze">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHUTTER · 1-01 Z 轴三层景深剥离</title>
+  <style>
+    :root, html[data-theme="ivory-bronze"] {
+      --bg-stage: radial-gradient(circle at 50% 42%, #F3EEE3 0%, #EAE3D4 60%, #DFD6C4 100%);
+      --bg-void: #F3EEE3;
+      --bg-nav: rgba(243, 238, 227, 0.90);
+      --bg-card: #FBF8F2;
+      --bg-panel: #F2EDE3;
+      --bg-drawer: linear-gradient(180deg, #FBF8F2 0%, #F3EEE3 100%);
+      --bg-pill: rgba(26, 23, 20, 0.05);
+      --bg-pill-active: rgba(184, 116, 63, 0.14);
+      --border-subtle: rgba(26, 23, 20, 0.10);
+      --border-rim: rgba(184, 116, 63, 0.52);
+      --border-rim-soft: rgba(26, 23, 20, 0.14);
+      --dot-grid: rgba(26, 23, 20, 0.07);
+      --ambient-glow: radial-gradient(ellipse at center, rgba(184, 116, 63, 0.08) 0%, rgba(184, 116, 63, 0.02) 48%, transparent 72%);
+      --accent: #B8743F;
+      --accent-2: #8E5224;
+      --accent-light: #E2B48A;
+      --accent-deep: #6E3E1C;
+      --accent-glow: rgba(184, 116, 63, 0.24);
+      --text-main: #1A1714;
+      --text-sub: rgba(26, 23, 20, 0.58);
+      --text-dim: rgba(26, 23, 20, 0.55);
+      --text-on-accent: #F3EEE3;
+      --bar-muted: rgba(26, 23, 20, 0.16);
+      --ring-track: #E8E1D4;
+      --shadow-card: 0 40px 90px rgba(70, 50, 30, 0.20);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-void);
+      background-image: radial-gradient(var(--dot-grid) 1.3px, transparent 1.3px), var(--bg-stage);
+      background-size: 48px 48px, cover;
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif;
+    }
+    .shutter-card {
+      position: relative;
+      width: min(560px, 92vw);
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-rim-soft);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .shutter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .shutter-badge {
+      font-family: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-pill-active);
+      border: 1px solid var(--border-rim-soft);
+    }
+    .shutter-replay {
+      appearance: none;
+      border: 1px solid var(--border-rim-soft);
+      background: var(--bg-pill);
+      color: var(--text-sub);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .shutter-replay:hover { border-color: var(--border-rim); color: var(--accent); }
+    .shutter-stage {
+      height: 280px;
+      border-radius: 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 720px;
+      cursor: pointer;
+    }
+    .shutter-stage-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(1.18);
+    }
+    .shutter-meta { font-size: 13px; color: var(--text-sub); line-height: 1.45; }
+    .shutter-meta strong { color: var(--text-main); margin-right: 8px; }
+    html[data-theme="ivory-bronze"] .m-z1 {
+      background: #F2EDE3;
+      box-shadow: 0 8px 20px rgba(70, 50, 30, 0.14);
+    }
+    html[data-theme="ivory-bronze"] .m-z2 {
+      background: #FBF8F2;
+      box-shadow: 0 10px 24px rgba(70, 50, 30, 0.18);
+    }
+    .m-zpeel-wrap {
+      position: relative;
+      width: 240px;
+      height: 184px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .m-zpeel-stage {
+      position: relative;
+      width: 220px;
+      height: 180px;
+    }
+    .m-z-layer {
+      position: absolute;
+      left: 0;
+      top: 74px;
+      width: 220px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+    .m-z-plane {
+      width: 88px;
+      height: 28px;
+      border-radius: 8px;
+      transform: perspective(560px) rotateX(64deg) rotateZ(-24deg);
+    }
+    .m-z-tag {
+      position: absolute;
+      left: 156px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-void);
+      border: 1px solid var(--border-rim-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent-2);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .m-z0 {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-rim-soft);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.36);
+    }
+    .m-z1 {
+      background: linear-gradient(150deg, var(--bg-pill-active), rgba(14, 17, 24, 0.84));
+      border: 1.5px solid var(--border-rim);
+      padding: 4px 8px;
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.30);
+    }
+    .m-z1-bar {
+      flex: 1;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--accent-light), var(--accent));
+    }
+    .m-z2 {
+      background: linear-gradient(135deg, var(--bg-pill-active), rgba(255, 255, 255, 0.08));
+      border: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px var(--accent-glow);
+    }
+    .m-z2-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+    .m-z2-pill {
+      width: 38px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-light), var(--accent));
+    }
+  </style>
+</head>
+<body>
+  <main class="shutter-card" id="shutter-1-01">
+    <div class="shutter-head">
+      <span class="shutter-badge">1-01 · 空间与运镜 · 象牙古铜</span>
+      <button class="shutter-replay" id="shutter-replay" type="button">↻ 重播</button>
+    </div>
+    <div class="shutter-stage" id="shutter-stage-wrap" data-template="1-01" title="点击重播">
+      <div class="shutter-stage-inner" id="shutter-stage"></div>
+    </div>
+    <p class="shutter-meta"><strong>Z 轴三层景深剥离</strong>单张 UI 卡沿 Z=0 / +42 / +84px 等距弹性剥离，彻底脱离二维平面。</p>
+  </main>
+  <script>
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const clamp01 = (v) => clamp(v, 0, 1);
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const invLerp = (a, b, v) => clamp01((v - a) / (b - a));
+    const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+    const easeOutQuart = (t) => 1 - Math.pow(1 - clamp01(t), 4);
+    const easeInOutCubic = (t) => { const x = clamp01(t); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    function easeOutBack(t, s = 1.25) { const x = clamp01(t); const c3 = s + 1; return 1 + c3 * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); }
+    function physicalImpulse(localT, { anticDur = 0.13, burstDur = 0.26, settleDur = 0.34, anticDepth = -0.14, overshoot = 0.25 } = {}) {
+      if (localT <= 0) return 0;
+      if (localT < anticDur) return anticDepth * easeInOutCubic(localT / anticDur);
+      const t1 = localT - anticDur;
+      if (t1 < burstDur) return lerp(anticDepth, 1.0 + overshoot, easeOutQuart(t1 / burstDur));
+      const t2 = t1 - burstDur;
+      if (t2 < settleDur) return lerp(1.0 + overshoot, 1.0, easeOutCubic(t2 / settleDur));
+      return 1.0;
+    }
+    function samplePolyline(pts, u) {
+      const cu = clamp01(u); const lens = []; let total = 0;
+      for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); lens.push(l); total += l; }
+      let target = cu * total;
+      for (let i = 0; i < lens.length; i++) {
+        if (target <= lens[i] || i === lens.length - 1) { const f = lens[i] > 0 ? target / lens[i] : 0; return { x: lerp(pts[i][0], pts[i + 1][0], f), y: lerp(pts[i][1], pts[i + 1][1], f) }; }
+        target -= lens[i];
+      }
+      return { x: pts[pts.length - 1][0], y: pts[pts.length - 1][1] };
+    }
+    function sampleCubicBezier(p0, p1, p2, p3, u) {
+      const cu = clamp01(u), mt = 1 - cu;
+      return { x: mt*mt*mt*p0[0] + 3*mt*mt*cu*p1[0] + 3*mt*cu*cu*p2[0] + cu*cu*cu*p3[0], y: mt*mt*mt*p0[1] + 3*mt*mt*cu*p1[1] + 3*mt*cu*cu*p2[1] + cu*cu*cu*p3[1] };
+    }
+
+    const SHUTTER_CONFIG = {
+      template: "1-01",
+      name: "Z 轴三层景深剥离",
+      theme: "ivory-bronze",
+      overshoot: 0.25,
+      staggerMs: 40,
+      speed: 1.00
+    };
+
+    function mount(container) {
+          container.innerHTML = `
+            <div class="m-zpeel-wrap">
+              <div class="m-zpeel-stage">
+                <div class="m-z-layer l0" style="z-index:1;">
+                  <div class="m-z-plane m-z0"></div>
+                  <span class="m-z-tag">Z0</span>
+                </div>
+                <div class="m-z-layer l1" style="z-index:2;">
+                  <div class="m-z-plane m-z1">
+                    <div class="m-z1-bar" style="height:46%"></div>
+                    <div class="m-z1-bar" style="height:78%"></div>
+                    <div class="m-z1-bar" style="height:96%"></div>
+                    <div class="m-z1-bar" style="height:64%"></div>
+                  </div>
+                  <span class="m-z-tag">Z+42</span>
+                </div>
+                <div class="m-z-layer l2" style="z-index:3;">
+                  <div class="m-z-plane m-z2"><span class="m-z2-dot"></span><span class="m-z2-pill"></span></div>
+                  <span class="m-z-tag" style="border-color:var(--accent);color:var(--accent-light);">Z+84</span>
+                </div>
+              </div>
+            </div>`;
+          const ls = [container.querySelector('.l0'), container.querySelector('.l1'), container.querySelector('.l2')];
+          const yTargets = [58, 0, -58];
+          const yRest = [36, 0, -36]; // Minimum resting separation (> 27px projected wafer height -> 100% zero overlap at every frame!)
+          return (t, params) => {
+            const c = t % 3.6;
+            const st = params.staggerMs / 1000;
+            ls.forEach((layer, idx) => {
+              let raw;
+              if (c < 2.65) {
+                raw = physicalImpulse(c - 0.14 - idx * st, { anticDur: 0.08, anticDepth: -0.05, overshoot: params.overshoot * 0.55 });
+              } else {
+                const closeU = clamp01((c - 2.65 - (2 - idx) * st * 0.45) / 0.58);
+                raw = lerp(1, 0, easeInOutCubic(closeU));
+              }
+              const posVal = Math.max(0, raw);
+              const dy = lerp(yRest[idx], yTargets[idx], posVal);
+              layer.style.transform = `translateY(${dy.toFixed(1)}px)`;
+              const tag = layer.querySelector('.m-z-tag');
+              tag.style.opacity = clamp01(0.55 + posVal * 0.45).toFixed(2);
+            });
+          };
+        }
+
+    const stage = document.getElementById('shutter-stage');
+    const update = mount(stage);
+    let bootMs = performance.now();
+
+    // Deterministic time-stepping hook for headless video capture (60fps)
+    window.renderAt = (t) => update(Math.max(0, t), SHUTTER_CONFIG);
+
+    function replay() { bootMs = performance.now(); }
+    document.getElementById('shutter-replay').addEventListener('click', replay);
+    document.getElementById('shutter-stage-wrap').addEventListener('click', replay);
+
+    function frame(nowMs) {
+      const t = ((nowMs - bootMs) / 1000) * SHUTTER_CONFIG.speed;
+      window.renderAt(t);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

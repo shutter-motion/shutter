@@ -4,9 +4,15 @@
   "description": "Pure-code CSS3D & SVG physical motion template library and Agent Skill — 5 modules, 36 standalone 60fps templates, 6 decoupled visual themes, and an interactive live gallery.",
   "homepage": "https://shutter-motion.github.io/shutter/",
   "type": "module",
+  "scripts": {
+    "build:templates": "node scripts/build-templates.mjs",
+    "test:templates": "node scripts/verify-templates.mjs"
+  },
   "files": [
     "SKILL.md",
     "index.html",
+    "templates/",
+    "scripts/",
     "bruce_avatar.png",
     "assets/brand/",
     "assets/themes/",

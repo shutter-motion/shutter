@@ -9,7 +9,7 @@
   <meta property="og:title" content="Shutter · 36 — Pure-Code Motion Template Library &amp; Agent Skill" />
   <meta property="og:description" content="5 modules, 36 standalone 60fps CSS3D/SVG motion templates, and 6 decoupled themes for AI coding tools." />
   <meta property="og:image" content="./assets/brand/social-preview-1280x640.png" />
-  <style>
+  <style id="shutter-styles">
     /* =========================================================================
        1. 6 DECOUPLED CSS-VARIABLE THEMES (DEFAULT: IVORY PAPER x INK x BRONZE)
        ========================================================================= */
@@ -1127,7 +1127,7 @@
 </head>
 <body>
   <!-- UNIFIED EDITORIAL DUOTONE + 3% GRAIN SVG FILTERS (#1A1714 -> #F3EEE3, OPTIONAL #B8743F FOCAL TINT) -->
-  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+  <svg id="shutter-duotone-svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
     <defs>
       <filter id="shutter-duotone-ink-ivory" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feColorMatrix type="saturate" values="0" result="gray"/>
@@ -2427,47 +2427,286 @@
     }
     [sliderStiffness, sliderStagger, sliderSpeed].forEach((s) => s.addEventListener('input', syncSliders));
 
+    const TEMPLATE_SLUGS = {
+      '1-01': 'z-depth-peel',           '1-02': 'css3d-turntable',        '1-03': 'parallax-depth-window',
+      '1-04': 'orb-rail-cruise',        '1-05': 'perspective-flip-card',  '1-06': 'optical-focus-breathe',
+      '2-01': 'optical-blade-wipe',     '2-02': 'six-blade-iris-shutter', '2-03': 'light-shuttle-relay',
+      '2-04': 'dynamic-status-capsule', '2-05': 'split-mask-wipe',        '2-06': 'ripple-mask-transition',
+      '3-01': 'liquid-fill-metric',     '3-02': 'mechanical-odometer',    '3-03': 'pulse-ring-gauge',
+      '3-04': 'harmonic-spring-bars',   '3-05': 'bezier-growth-curve',    '3-06': 'radar-pulse-sweep',
+      '3-07': 'analog-needle-gauge',    '3-08': 'elastic-compare-bars',
+      '4-01': 'causal-topology-pulse',  '4-02': 'rhythm-matrix-grid',     '4-03': 'bento-split-focus',
+      '4-04': 'before-after-slider',    '4-05': 'three-step-progress-chain','4-06': 'hierarchy-pulse-tree',
+      '4-07': 'closed-loop-orbit',      '4-08': 'stage-spotlight-sweep',
+      '5-01': 'hammer-drop-headline',   '5-02': 'metallic-sheen-title',   '5-03': 'hollow-stroke-sweep',
+      '5-04': 'glass-capsule-subtitle', '5-05': 'masked-char-rise',       '5-06': 'terminal-typewriter',
+      '5-07': 'highlighter-underline',  '5-08': 'spring-3d-badge'
+    };
+
+    function getTemplateFilePath(tpl) {
+      return `templates/${tpl.id}-${TEMPLATE_SLUGS[tpl.id] || tpl.id}.html`;
+    }
+
+    function parseCssRules(cssText) {
+      const clean = cssText.replace(/\/\*[\s\S]*?\*\//g, '');
+      const rules = [];
+      let i = 0;
+      while (i < clean.length) {
+        const open = clean.indexOf('{', i);
+        if (open === -1) break;
+        const sel = clean.slice(i, open).trim();
+        let depth = 1, j = open + 1;
+        while (j < clean.length && depth > 0) {
+          if (clean[j] === '{') depth++;
+          else if (clean[j] === '}') depth--;
+          j++;
+        }
+        const body = clean.slice(open + 1, j - 1).trim();
+        if (sel && !sel.startsWith('@')) rules.push({ sel, body });
+        i = j;
+      }
+      return rules;
+    }
+
+    function extractStandaloneCss(allCss, themeId, mountSrc) {
+      const rules = parseCssRules(allCss);
+      const themeRules = [];
+      const compRules = [];
+      const usedClasses = new Set();
+      const classMatches = mountSrc.match(/\bm-[a-z0-9-]+/g) || [];
+      classMatches.forEach((c) => usedClasses.add(c));
+
+      rules.forEach(({ sel, body }) => {
+        const isThemeVar = sel.includes(`html[data-theme="${themeId}"]`) && !sel.includes('.');
+        if (isThemeVar) {
+          themeRules.push(`    :root, html[data-theme="${themeId}"] {\n      ${body.replace(/\n\s*/g, '\n      ')}\n    }`);
+          return;
+        }
+        const classRefs = sel.match(/\.m-[a-z0-9-]+/g);
+        if (!classRefs) return;
+        const touchesUsed = classRefs.some((c) => usedClasses.has(c.slice(1)));
+        if (!touchesUsed) return;
+        if (sel.includes('html[data-theme=') && !sel.includes(`html[data-theme="${themeId}"]`)) return;
+        compRules.push(`    ${sel} {\n      ${body.replace(/\n\s*/g, '\n      ')}\n    }`);
+      });
+
+      return { themeCss: themeRules.join('\n'), compCss: compRules.join('\n') };
+    }
+
+    function resolveLiveMediaBase() {
+      try {
+        if (typeof window !== 'undefined' && window.location && /^https?:/.test(window.location.protocol)) {
+          return new URL('./assets/editorial_media/', window.location.href).href;
+        }
+      } catch {}
+      return './assets/editorial_media/';
+    }
+
+    function buildStandaloneHtml(tpl, opts = {}) {
+      const themeId = opts.themeId || currentThemeId;
+      const overshoot = opts.overshoot ?? drawerParams.overshoot;
+      const staggerMs = opts.staggerMs ?? drawerParams.staggerMs;
+      const speed = opts.speed ?? drawerParams.speed;
+      const mediaBase = opts.mediaBase ?? resolveLiveMediaBase();
+      const allCss = opts.allCss ?? (document.getElementById('shutter-styles')?.textContent || '');
+      const duotoneSvg = opts.duotoneSvg ?? (document.getElementById('shutter-duotone-svg')?.outerHTML || '');
+      const th = THEME_META[themeId] || THEME_META['ivory-bronze'];
+
+      let mountSrc = tpl.mount.toString().trim();
+      if (mountSrc.startsWith('mount(')) mountSrc = 'function ' + mountSrc;
+      if (mediaBase !== './assets/editorial_media/') {
+        mountSrc = mountSrc.replaceAll('./assets/editorial_media/', mediaBase);
+      }
+
+      const { themeCss, compCss } = extractStandaloneCss(allCss, themeId, mountSrc);
+      const mediaFallbackCss = tpl.cat === 'transition'
+        ? `    .m-media-img { background: linear-gradient(135deg, var(--bg-panel), var(--border-rim-soft)); }\n`
+        : '';
+      const svgBlock = tpl.cat === 'transition' && duotoneSvg ? `  ${duotoneSvg}\n` : '';
+      const mathBlock = [
+        '    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));',
+        '    const clamp01 = (v) => clamp(v, 0, 1);',
+        '    const lerp = (a, b, t) => a + (b - a) * t;',
+        '    const invLerp = (a, b, v) => clamp01((v - a) / (b - a));',
+        '    const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);',
+        '    const easeOutQuart = (t) => 1 - Math.pow(1 - clamp01(t), 4);',
+        '    const easeInOutCubic = (t) => { const x = clamp01(t); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };',
+        '    function easeOutBack(t, s = 1.25) { const x = clamp01(t); const c3 = s + 1; return 1 + c3 * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); }',
+        '    function physicalImpulse(localT, { anticDur = 0.13, burstDur = 0.26, settleDur = 0.34, anticDepth = -0.14, overshoot = 0.25 } = {}) {',
+        '      if (localT <= 0) return 0;',
+        '      if (localT < anticDur) return anticDepth * easeInOutCubic(localT / anticDur);',
+        '      const t1 = localT - anticDur;',
+        '      if (t1 < burstDur) return lerp(anticDepth, 1.0 + overshoot, easeOutQuart(t1 / burstDur));',
+        '      const t2 = t1 - burstDur;',
+        '      if (t2 < settleDur) return lerp(1.0 + overshoot, 1.0, easeOutCubic(t2 / settleDur));',
+        '      return 1.0;',
+        '    }',
+        '    function samplePolyline(pts, u) {',
+        '      const cu = clamp01(u); const lens = []; let total = 0;',
+        '      for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); lens.push(l); total += l; }',
+        '      let target = cu * total;',
+        '      for (let i = 0; i < lens.length; i++) {',
+        '        if (target <= lens[i] || i === lens.length - 1) { const f = lens[i] > 0 ? target / lens[i] : 0; return { x: lerp(pts[i][0], pts[i + 1][0], f), y: lerp(pts[i][1], pts[i + 1][1], f) }; }',
+        '        target -= lens[i];',
+        '      }',
+        '      return { x: pts[pts.length - 1][0], y: pts[pts.length - 1][1] };',
+        '    }',
+        '    function sampleCubicBezier(p0, p1, p2, p3, u) {',
+        '      const cu = clamp01(u), mt = 1 - cu;',
+        '      return { x: mt*mt*mt*p0[0] + 3*mt*mt*cu*p1[0] + 3*mt*cu*cu*p2[0] + cu*cu*cu*p3[0], y: mt*mt*mt*p0[1] + 3*mt*mt*cu*p1[1] + 3*mt*cu*cu*p2[1] + cu*cu*cu*p3[1] };',
+        '    }'
+      ].join('\n');
+
+      return `<!DOCTYPE html>
+<html lang="zh-CN" data-theme="${themeId}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHUTTER · ${tpl.id} ${tpl.name}</title>
+  <style>
+${themeCss}
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-void);
+      background-image: radial-gradient(var(--dot-grid) 1.3px, transparent 1.3px), var(--bg-stage);
+      background-size: 48px 48px, cover;
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif;
+    }
+    .shutter-card {
+      position: relative;
+      width: min(560px, 92vw);
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-rim-soft);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .shutter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .shutter-badge {
+      font-family: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-pill-active);
+      border: 1px solid var(--border-rim-soft);
+    }
+    .shutter-replay {
+      appearance: none;
+      border: 1px solid var(--border-rim-soft);
+      background: var(--bg-pill);
+      color: var(--text-sub);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .shutter-replay:hover { border-color: var(--border-rim); color: var(--accent); }
+    .shutter-stage {
+      height: 280px;
+      border-radius: 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 720px;
+      cursor: pointer;
+    }
+    .shutter-stage-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(1.18);
+    }
+    .shutter-meta { font-size: 13px; color: var(--text-sub); line-height: 1.45; }
+    .shutter-meta strong { color: var(--text-main); margin-right: 8px; }
+${mediaFallbackCss}${compCss ? compCss + '\n' : ''}  </style>
+</head>
+<body>
+${svgBlock}  <main class="shutter-card" id="shutter-${tpl.id}">
+    <div class="shutter-head">
+      <span class="shutter-badge">${tpl.id} · ${tpl.catLabel.slice(3)} · ${th.name.split(' ')[0]}</span>
+      <button class="shutter-replay" id="shutter-replay" type="button">↻ 重播</button>
+    </div>
+    <div class="shutter-stage" id="shutter-stage-wrap" data-template="${tpl.id}" title="点击重播">
+      <div class="shutter-stage-inner" id="shutter-stage"></div>
+    </div>
+    <p class="shutter-meta"><strong>${tpl.name}</strong>${tpl.desc}</p>
+  </main>
+  <script>
+${mathBlock}
+
+    const SHUTTER_CONFIG = {
+      template: "${tpl.id}",
+      name: "${tpl.name}",
+      theme: "${themeId}",
+      overshoot: ${Number(overshoot).toFixed(2)},
+      staggerMs: ${Math.round(staggerMs)},
+      speed: ${Number(speed).toFixed(2)}
+    };
+
+    ${mountSrc}
+
+    const stage = document.getElementById('shutter-stage');
+    const update = mount(stage);
+    let bootMs = performance.now();
+
+    // Deterministic time-stepping hook for headless video capture (60fps)
+    window.renderAt = (t) => update(Math.max(0, t), SHUTTER_CONFIG);
+
+    function replay() { bootMs = performance.now(); }
+    document.getElementById('shutter-replay').addEventListener('click', replay);
+    document.getElementById('shutter-stage-wrap').addEventListener('click', replay);
+
+    function frame(nowMs) {
+      const t = ((nowMs - bootMs) / 1000) * SHUTTER_CONFIG.speed;
+      window.renderAt(t);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  <\/script>
+</body>
+</html>`;
+    }
+
     function generateCleanSnippet(tpl) {
-      const th = THEME_META[currentThemeId];
-      return `<!-- Shutter Component ${tpl.id}: ${tpl.name} (Zero-Dependency Pure Code) -->
-<div class="shutter-card" id="shutter-${tpl.id}">
-  <div class="shutter-stage" data-template="${tpl.id}"></div>
-</div>
-<style>
-  .shutter-card {
-    --accent: ${th.accent};
-    --bg: ${th.bg};
-    background: var(--bg);
-    border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
-    border-radius: 20px;
-    padding: 24px;
-    perspective: 1000px;
-  }
-</style>
-<script>
-  // Deterministic Physical Spring Impulse (Overshoot=${(1 + drawerParams.overshoot).toFixed(2)}x, Stagger=${drawerParams.staggerMs}ms)
-  function physicalImpulse(t, overshoot = ${drawerParams.overshoot.toFixed(2)}) {
-    if (t <= 0) return 0;
-    if (t < 0.13) return -0.14 * (t / 0.13);
-    if (t < 0.39) return -0.14 + (1.14 + overshoot) * (1 - Math.pow(1 - (t - 0.13) / 0.26, 4));
-    if (t < 0.73) return (1 + overshoot) - overshoot * (1 - Math.pow(1 - (t - 0.39) / 0.34, 3));
-    return 1.0;
-  }
-  const SHUTTER_CONFIG = {
-    template: "${tpl.id}",
-    theme: "${currentThemeId}",
-    overshoot: ${drawerParams.overshoot.toFixed(2)},
-    staggerMs: ${drawerParams.staggerMs},
-    speed: ${drawerParams.speed.toFixed(2)}
-  };
-<\/script>`;
+      return buildStandaloneHtml(tpl, {
+        themeId: currentThemeId,
+        overshoot: drawerParams.overshoot,
+        staggerMs: drawerParams.staggerMs,
+        speed: drawerParams.speed
+      });
     }
 
     function generateSkillPrompt(tpl) {
-      return `请使用已安装的 shutter-motion/shutter Agent Skill，基于模板 [${tpl.id} · ${tpl.name}]（所属模块：${tpl.catLabel}）为我的画面生成 1920×1080 60fps 纯代码动效：
+      const tplPath = getTemplateFilePath(tpl);
+      return `请使用已安装的 shutter-motion/shutter Agent Skill，先读取模板源码文件 ${tplPath}（[${tpl.id} · ${tpl.name}]，所属模块：${tpl.catLabel}），基于该模板为我的画面生成 1920×1080 60fps 纯代码动效：
+- 模板源码：${tplPath}
 - 视觉主题：theme = "${currentThemeId}"（${THEME_META[currentThemeId].name}）
 - 物理手感参数：弹簧过冲 ${(1 + drawerParams.overshoot).toFixed(2)}×（overshoot: ${drawerParams.overshoot.toFixed(2)}），错峰间隔 ${drawerParams.staggerMs}ms，倍速 ${drawerParams.speed.toFixed(2)}×
-- 输出要求：单文件零外部依赖 HTML / CSS / SVG / Vanilla JS，打开浏览器即可实时预览与二次修改。`;
+- 输出要求：单文件零外部依赖 HTML / CSS / SVG / Vanilla JS，暴露 window.renderAt(t)，打开浏览器即可实时预览与二次修改。`;
     }
 
     function updateDrawerCodePreview() {
