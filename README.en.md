@@ -79,14 +79,20 @@ Visit the [Live Gallery](https://shutter-motion.github.io/shutter/) (or open `in
 npx skills add shutter-motion/shutter
 ```
 
-Or clone and symlink manually:
+Or clone over HTTPS and symlink manually (Claude Code / Codex / Antigravity / Cursor):
 
 ```bash
-git clone git@github.com:shutter-motion/shutter.git
+git clone https://github.com/shutter-motion/shutter.git
 cd shutter
+mkdir -p ~/.agents/skills ~/.claude/skills ~/.codex/skills
+ln -s "$(pwd)" ~/.agents/skills/shutter   # Antigravity / Cursor / Universal Agent Skills
 ln -s "$(pwd)" ~/.claude/skills/shutter   # Claude Code
 ln -s "$(pwd)" ~/.codex/skills/shutter    # Codex
 ```
+
+### Option 3: Zero-Install Standalone HTML Files ([`./templates/`](./templates/))
+
+No CLI required — browse [`templates/`](./templates/) directly for all **36 standalone zero-dependency HTML files** (`1-01` through `5-08`). Open any `.html` file straight in a browser at 60fps, or drop a single template file into **WorkBuddy, Claude, ChatGPT, or Gemini** as a reference recipe for your own copy and metrics.
 
 ### Natural-Language Prompt Examples
 
@@ -161,9 +167,9 @@ All 36 templates share one physical and visual discipline:
 
 Three ready-to-use deliverables, nothing bloated:
 
-1. **36 Pure-Code Templates & AI Instructions**: covering 5 directorial motion modules, each self-contained with tuned physical spring curves and AI adaptation prompts.
-2. **Single-File Interactive Gallery (`index.html`)**: zero-dependency browser gallery with module filters, live 6-theme switching, hover replay, and a **Physics Inspector Drawer** (live sliders for overshoot / stagger / playback speed) with one-click clean code or Agent Skill prompt copy.
-3. **Agent Skill (`SKILL.md`)**: complete 36-template index, 6-theme CSS token specs, SVG duotone + grain filter recipe, and deterministic timeline guidelines for AI coding assistants.
+1. **36 Standalone Pure-Code Templates ([`templates/`](./templates/)) & AI Instructions**: covering 5 directorial motion modules, each exported as a zero-dependency single-file HTML recipe with tuned physical spring curves and deterministic `renderAt(t)`.
+2. **Single-File Interactive Gallery ([`index.html`](./index.html))**: zero-dependency browser gallery with module filters, live 6-theme switching, hover replay, and a **Physics Inspector Drawer** (live sliders for overshoot / stagger / playback speed) with one-click standalone code or Agent Skill prompt copy.
+3. **Agent Skill ([`SKILL.md`](./SKILL.md))**: complete 36-template index, 6-theme CSS token specs, SVG duotone + grain filter recipe, and deterministic timeline guidelines for AI coding assistants.
 
 ## Repository Structure
 
@@ -171,14 +177,16 @@ Three ready-to-use deliverables, nothing bloated:
 shutter/
 ├── SKILL.md                    # Agent Skill spec, 36-template index & theme/grading rules
 ├── index.html                  # Interactive 36-template single-file gallery & physics drawer
+├── templates/                  # 36 zero-dependency standalone HTML templates (1-01 ~ 5-08)
+├── scripts/                    # Standalone template generator & automated verification suite
 ├── assets/
 │   ├── brand/                  # Org avatar, project icon/favicon & social preview (SVG + PNG)
 │   ├── themes/                 # 6 built-in theme pure-vector preview cards (SVG)
-│   ├── editorial_media/        # Curated still-life/texture/architecture WebP & silent MP4 assets
-│   ├── CREDITS.md              # Verified source URLs & licenses for every media asset
+│   ├── editorial_media/        # Curated still-life/texture/architecture WebP assets (duotone graded)
+│   ├── CREDITS.md              # Verified source URLs & licenses for editorial image assets
 │   └── v2-01-space.gif ~ v2-06-themes.gif
 ├── .github/workflows/
-│   └── pages.yml               # GitHub Pages auto-deploy workflow
+│   └── pages.yml               # GitHub Pages auto-verify & deploy workflow
 ├── CHANGELOG.md                # Release notes
 ├── package.json                # Package metadata
 └── LICENSE                     # MIT License

@@ -2,6 +2,18 @@
 
 All notable changes to **Shutter (`shutter-motion`)** are documented in this file.
 
+## [2.0.0] - 2026-12-16
+
+### Added
+- **New Default Flagship Theme (`ivory-bronze` · 象牙古铜)**: Warm ivory paper (`#F3EEE3`), deep ink (`#1A1714`), elevated card surface (`#FBF8F2`), and antique bronze (`#B8743F`) editorial palette replacing `emerald-jade`.
+- **36 Standalone Zero-Dependency HTML Templates (`templates/1-01` – `5-08`)**: Every template is now exported as an immediately runnable single-file HTML document with deterministic `window.renderAt(t)` and live `requestAnimationFrame` loop, verified automatically by `scripts/build-templates.mjs` and `scripts/verify-templates.mjs`.
+- **Curated Editorial Photography & SVG Duotone Grading (`02 Transitions & Cuts`)**: Added CC0 museum & custom architectural/material WebP stills (`assets/editorial_media/`, documented in `assets/CREDITS.md`) unified at runtime via an inline SVG duotone + focal bronze + 3% film grain filter pipeline.
+- **Brand Identity Kit (`assets/brand/`)**: Custom vector & PNG icons, org avatar, and `1280×640` social preview banner.
+
+### Changed
+- **Gallery One-Click Clean Code Copy (`index.html`)**: Copying code from the Physics Inspector Drawer now generates a complete, standalone runnable HTML document preserving the active visual theme and tuned physics parameters.
+- **Streamlined Repository Footprint**: Focused purely on the 36 zero-dependency templates, single-file live gallery, and Agent Skill (`SKILL.md`).
+
 ## [1.0.0] - 2026-12-10
 
 ### Added

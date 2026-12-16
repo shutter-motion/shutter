@@ -63,12 +63,12 @@ Each template is exported as a **zero-dependency, immediately runnable standalon
 
 Motion choreography and color tokens are strictly decoupled via CSS custom properties (`html[data-theme="..."]`):
 
-- `01` `obsidian-champagne` — 黑曜香槟 (`#E69D6C` on `#0B0D13`)
-- `02` `cashmere-klein` — 羊绒米白 × 克莱因蓝 (`#1D4ED8` on `#F5F2EB`)
-- `03` `neon-cyber` — 霓虹青粉 (`#22D3EE` on `#0B0817`)
-- `04` `signal-orange` — 机能信号橙 (`#FF5A1F` on `#0B0D11`)
-- `05` `glacier-silver` — 冰川钛蓝 (`#38BDF8` on `#0B0D11`)
-- `06` `ivory-bronze` — 象牙古铜 (`#B8743F` on `#F3EEE3`, ink `#1A1714`, card `#FBF8F2`)
+- `01` `ivory-bronze` (Default) — 象牙古铜 (`#B8743F` on `#F3EEE3`, ink `#1A1714`, card `#FBF8F2`)
+- `02` `obsidian-champagne` — 黑曜石香槟 (`#E69D6C` on `#0B0D13`)
+- `03` `cashmere-klein` — 羊绒克莱因 (`#1D4ED8` on `#F5F2EB`)
+- `04` `neon-cyber` — 赛博霓虹 (`#22D3EE` on `#0B0817`)
+- `05` `signal-orange` — 工业机能橙 (`#FF5A1F` on `#0B0D11`)
+- `06` `glacier-silver` — 冰川钛蓝 (`#38BDF8` on `#0B0D11`)
 
 ### Palette Discipline for `ivory-bronze` (象牙纸 × 墨黑 × 古铜)
 - **Stage**: `radial-gradient(circle at 50% 42%, #F3EEE3 0%, #EAE3D4 60%, #DFD6C4 100%)` with 48px dot grid `rgba(26,23,20,0.07)`.
@@ -77,9 +77,9 @@ Motion choreography and color tokens are strictly decoupled via CSS custom prope
 
 ## 4. Curated Editorial Media & Unified Duotone Grading
 
-Templates with image or video slots (especially `02 转场与衔接`) use curated editorial still-life, material, and architectural assets in `assets/editorial_media/` (see `assets/CREDITS.md` for full licensing).
+Templates with editorial image slots (specifically `02 转场与衔接`) use curated still-life, material, and architectural WebP assets in `assets/editorial_media/` (see `assets/CREDITS.md` for full licensing).
 
-To guarantee visual cohesion across all images and clips, apply the same SVG filter pipeline:
+To guarantee visual cohesion across all images, apply the same SVG filter pipeline:
 - **Duotone mapping (`#shutter-duotone-ink-ivory`)**: Convert luminance to grayscale and remap darks to `#1A1714` and lights to `#F3EEE3` via `<feColorMatrix>` / `<feComponentTransfer>`.
 - **Focal bronze tint (`#shutter-duotone-focal-bronze`)**: Optionally overlay antique bronze `#B8743F` at 8%–12% opacity on the focal frame.
 - **Film grain**: Overlay 3% fine monochromatic grain (`<feTurbulence>`).

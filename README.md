@@ -79,14 +79,22 @@ npx skills add shutter-motion/shutter
 npx skills add shutter-motion/shutter
 ```
 
-或手动克隆并建立软链：
+或使用 HTTPS 克隆并建立软链（支持 Claude Code / Codex / Antigravity / Cursor 等）：
 
 ```bash
-git clone git@github.com:shutter-motion/shutter.git
+git clone https://github.com/shutter-motion/shutter.git
 cd shutter
+mkdir -p ~/.agents/skills ~/.claude/skills ~/.codex/skills
+ln -s "$(pwd)" ~/.agents/skills/shutter   # Antigravity / Cursor / 通用 Agent Skills
 ln -s "$(pwd)" ~/.claude/skills/shutter   # Claude Code
 ln -s "$(pwd)" ~/.codex/skills/shutter    # Codex
 ```
+
+### 方式三：免安装直取单文件模板（网页版 AI / WorkBuddy / 浏览器直开）
+
+无需安装任何命令行工具——直接打开仓库 [`templates/`](./templates/) 目录，里面已导出全部 **36 个零依赖单文件 HTML**（`1-01` ～ `5-08`）：
+- 双击任意 `.html` 即可在浏览器 60fps 独立运行；
+- 把单个模板文件直接拖进 **WorkBuddy、Claude、ChatGPT、Gemini** 等任意对话窗口，说一句「按这个模板的物理节奏改成我的文案/数据」，AI 就能零偏差套用。
 
 ### 自然语言调用示例
 
@@ -161,9 +169,9 @@ Shutter 把整套影视级纯代码动效拆成了**AI 能直接读懂和复用�
 
 仓库只包含三样开箱即用的核心内容：
 
-1. **36 套纯代码模板与 AI 指令**：覆盖 5 大导演镜头模块，每套均可独立运行，内含完整物理弹簧公式与 AI 改写说明。
-2. **单文件交互画廊 `index.html`**：零依赖浏览器画廊，支持按模块筛选、6 套主题实时换肤、悬停重播，点击任意卡片可打开**物理调参抽屉**（实时调节过冲强度 / 错峰间隔 / 倍速）并一键复制纯净代码或 Agent Skill 指令。
-3. **Agent Skill `SKILL.md`**：面向各类 AI 编程工具的完整目录索引、6 套主题色板规范、双色调图片滤镜配方与确定性时间轴编写准则。
+1. **36 套独立纯代码模板（[`templates/`](./templates/)）与 AI 指令**：覆盖 5 大导演镜头模块，每套均为零依赖单文件 HTML，双击即跑，内含完整物理弹簧公式与 `renderAt(t)` 确定性时间轴。
+2. **单文件交互画廊 [`index.html`](./index.html)**：零依赖浏览器画廊，支持按模块筛选、6 套主题实时换肤、悬停重播，点击任意卡片可打开**物理调参抽屉**（实时调节过冲强度 / 错峰间隔 / 倍速）并一键复制纯净独立代码或 Agent Skill 指令。
+3. **Agent Skill [`SKILL.md`](./SKILL.md)**：面向各类 AI 编程工具的完整目录索引、6 套主题色板规范、双色调图片滤镜配方与确定性时间轴编写准则。
 
 ## 仓库结构
 
@@ -171,14 +179,16 @@ Shutter 把整套影视级纯代码动效拆成了**AI 能直接读懂和复用�
 shutter/
 ├── SKILL.md                    # Agent Skill 规范、36 套模板索引与主题/调色准则
 ├── index.html                  # 交互式 36 模板单文件在线画廊（含调参抽屉与一键复制）
+├── templates/                  # 36 个零依赖可独立运行的单文件 HTML 模板（1-01 ~ 5-08）
+├── scripts/                    # 独立模板构建与自动化活性校验脚本（build / verify）
 ├── assets/
 │   ├── brand/                  # 组织头像、项目图标 / Favicon 与社交预览图（SVG + PNG）
 │   ├── themes/                 # 6 套内置主题的纯矢量卡片预览（SVG）
-│   ├── editorial_media/        # 统一调色示范用静物/材质/建筑 WebP 图片与无声 MP4
-│   ├── CREDITS.md              # 全部图片与视频素材的来源与授权登记表
+│   ├── editorial_media/        # 02 转场模块示范用静物/材质/建筑 WebP 图片（统一双色调）
+│   ├── CREDITS.md              # 示范图片素材的来源与授权登记表
 │   └── v2-01-space.gif ~ v2-06-themes.gif
 ├── .github/workflows/
-│   └── pages.yml               # GitHub Pages 自动部署工作流
+│   └── pages.yml               # GitHub Pages 自动校验与部署工作流
 ├── CHANGELOG.md                # 版本发布日志
 ├── package.json                # 包元数据配置
 └── LICENSE                     # MIT 开源协议
