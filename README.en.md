@@ -67,25 +67,34 @@ npx skills add shutter-motion/shutter
   <b><a href="https://shutter-motion.github.io/shutter/">▶ Open the Live Gallery: preview all 36 templates · switch 6 themes live · tune physics &amp; copy code or AI prompts</a></b>
 </p>
 
-## Why Shutter
+## Quick Start
 
-When building product demos or technical explainers with AI, the bottleneck is rarely whether the model can write code — it's **describing cinematic motion feel accurately**. Ask for "nice smooth animation" and nine times out of ten you get linear glides and whole-block fade-ins that feel like a slide deck.
+### Option 1: Open the Live Gallery (no install required)
 
-Shutter turns film-grade pure-code motion into **standardized recipes any AI agent can read, tune, and reuse**:
+Visit the [Live Gallery](https://shutter-motion.github.io/shutter/) (or open `index.html` locally), pick a module, theme, and spring parameters, then click **Copy Clean Code** or **Copy Skill Prompt** and paste straight into any AI tool.
 
-- **Not an `import`-based frontend library**: zero external dependencies, no bundler, no build step — drop a single HTML file into any browser and it runs at 60fps.
-- **Not a gacha AI video generator**: every frame is rendered deterministically by `renderAt(t)` in pure code — typography stays razor-sharp, numbers stay exact, and changing a headline or palette never requires re-rolling a video.
+### Option 2: Install as an Agent Skill
 
-## Underlying Motion Laws
+```bash
+npx skills add shutter-motion/shutter
+```
 
-All 36 templates share one physical and visual discipline:
+Or clone and symlink manually:
 
-| Law | Core Mechanism | What It Fixes |
-| --- | --- | --- |
-| **01 · Weight** | Reverse anticipation → burst → `1.25×` overshoot → damped micro-settle | Eliminates weightless `linear` drift |
-| **02 · Breath** | Elements cascade at `40ms` stagger intervals | Breaks rigid all-at-once block pop-ins |
-| **03 · Continuity** | Orb rails, 18° optical blades, 6-blade mechanical shutters & shared-element morphs | Prevents jarring hard cuts that break viewer focus |
-| **Visual Decoupling** | Motion logic separated from CSS variable tokens; photo/video transitions unified via SVG duotone + 3% grain filters | Swap `data-theme` in one line to reskin everything cohesively |
+```bash
+git clone git@github.com:shutter-motion/shutter.git
+cd shutter
+ln -s "$(pwd)" ~/.claude/skills/shutter   # Claude Code
+ln -s "$(pwd)" ~/.codex/skills/shutter    # Codex
+```
+
+### Natural-Language Prompt Examples
+
+| What You Say | What You Get |
+| --- | --- |
+| `Use Shutter's ivory-bronze theme to build a 15-second product launch opener.` | The agent sequences templates across the 5 modules into a single-file 60fps HTML scene |
+| `Present these benchmark numbers with [3-02 Mechanical Odometer Roll] and [3-04 Harmonic Spring Bars].` | Preserves the exact overshoot and stagger rhythm with your real data |
+| `Use [2-02 6-Blade Mechanical Shutter] between two photos with the ivory-bronze duotone filter.` | Reuses the full-frame 6-blade mechanical shutter and SVG duotone + grain recipe |
 
 ## 6 Built-In Themes
 
@@ -128,6 +137,26 @@ Switch themes in one line via `html[data-theme="..."]` with zero changes to moti
   </tr>
 </table>
 
+## Why Shutter
+
+When building product demos or technical explainers with AI, the bottleneck is rarely whether the model can write code — it's **describing cinematic motion feel accurately**. Ask for "nice smooth animation" and nine times out of ten you get linear glides and whole-block fade-ins that feel like a slide deck.
+
+Shutter turns film-grade pure-code motion into **standardized recipes any AI agent can read, tune, and reuse**:
+
+- **Not an `import`-based frontend library**: zero external dependencies, no bundler, no build step — drop a single HTML file into any browser and it runs at 60fps.
+- **Not a gacha AI video generator**: every frame is rendered deterministically by `renderAt(t)` in pure code — typography stays razor-sharp, numbers stay exact, and changing a headline or palette never requires re-rolling a video.
+
+## Underlying Motion Laws
+
+All 36 templates share one physical and visual discipline:
+
+| Law | Core Mechanism | What It Fixes |
+| --- | --- | --- |
+| **01 · Weight** | Reverse anticipation → burst → `1.25×` overshoot → damped micro-settle | Eliminates weightless `linear` drift |
+| **02 · Breath** | Elements cascade at `40ms` stagger intervals | Breaks rigid all-at-once block pop-ins |
+| **03 · Continuity** | Orb rails, 18° optical blades, 6-blade mechanical shutters & shared-element morphs | Prevents jarring hard cuts that break viewer focus |
+| **Visual Decoupling** | Motion logic separated from CSS variable tokens; photo/video transitions unified via SVG duotone + 3% grain filters | Swap `data-theme` in one line to reskin everything cohesively |
+
 ## What's in the Repo
 
 Three ready-to-use deliverables, nothing bloated:
@@ -135,35 +164,6 @@ Three ready-to-use deliverables, nothing bloated:
 1. **36 Pure-Code Templates & AI Instructions**: covering 5 directorial motion modules, each self-contained with tuned physical spring curves and AI adaptation prompts.
 2. **Single-File Interactive Gallery (`index.html`)**: zero-dependency browser gallery with module filters, live 6-theme switching, hover replay, and a **Physics Inspector Drawer** (live sliders for overshoot / stagger / playback speed) with one-click clean code or Agent Skill prompt copy.
 3. **Agent Skill (`SKILL.md`)**: complete 36-template index, 6-theme CSS token specs, SVG duotone + grain filter recipe, and deterministic timeline guidelines for AI coding assistants.
-
-## Quick Start
-
-### Option 1: Open the Live Gallery (no install required)
-
-Visit the [Live Gallery](https://shutter-motion.github.io/shutter/) (or open `index.html` locally), pick a module, theme, and spring parameters, then click **Copy Clean Code** or **Copy Skill Prompt** and paste straight into any AI tool.
-
-### Option 2: Install as an Agent Skill
-
-```bash
-npx skills add shutter-motion/shutter
-```
-
-Or clone and symlink manually:
-
-```bash
-git clone git@github.com:shutter-motion/shutter.git
-cd shutter
-ln -s "$(pwd)" ~/.claude/skills/shutter   # Claude Code
-ln -s "$(pwd)" ~/.codex/skills/shutter    # Codex
-```
-
-### Natural-Language Prompt Examples
-
-| What You Say | What You Get |
-| --- | --- |
-| `Use Shutter's ivory-bronze theme to build a 15-second product launch opener.` | The agent sequences templates across the 5 modules into a single-file 60fps HTML scene |
-| `Present these benchmark numbers with [3-02 Mechanical Odometer Roll] and [3-04 Harmonic Spring Bars].` | Preserves the exact overshoot and stagger rhythm with your real data |
-| `Use [2-02 6-Blade Mechanical Shutter] between two photos with the ivory-bronze duotone filter.` | Reuses the full-frame 6-blade mechanical shutter and SVG duotone + grain recipe |
 
 ## Repository Structure
 
